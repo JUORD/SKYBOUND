@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8bc9e8">
+<title>SKYBOUND — عالم فوق السحاب</title>
+<style>
+:root{color-scheme:dark;--ink:#f4fbff;--glass:#0b2037b8;--line:#c7edff55;--gold:#ffd98a}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8bc9e8;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);touch-action:none}#world{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.brand,.readout,.objective{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 8px 28px #09233b30;border-radius:14px;padding:9px 13px}.brand{font-weight:950;letter-spacing:2px;color:#e6f8ff}.brand small{display:block;font-size:10px;letter-spacing:1px;color:#c5e7f7;font-weight:600}.readout{font-size:12px;line-height:1.8;text-align:left;direction:ltr}.objective{position:absolute;top:78px;right:12px;font-size:12px;color:#eaf8ff;max-width:220px}.controls{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:5px;direction:ltr;pointer-events:auto}.key,.jump{border:1px solid #e3f7ff80;background:#102b46a8;color:#fff;border-radius:13px;font-size:21px;font-weight:800;backdrop-filter:blur(10px);touch-action:none;box-shadow:0 5px 18px #09233b30}.key:active,.jump:active{background:#4a91b8cc;transform:scale(.96)}.key[data-d="up"]{grid-column:2}.key[data-d="left"]{grid-column:1;grid-row:2}.key[data-d="down"]{grid-column:2;grid-row:2}.key[data-d="right"]{grid-column:3;grid-row:2}.jump{width:76px;height:76px;border-radius:50%;font-size:14px;color:#fff0c7;border-color:#ffe3a0a0;pointer-events:auto}.climb{width:64px;height:54px;border-radius:14px;font-size:12px;color:#d8f7ff;border:1px solid #9deaff99;background:#102b46b8;backdrop-filter:blur(10px);pointer-events:auto}.meters{position:absolute;top:78px;left:12px;width:116px;padding:8px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:10px}.meter{height:6px;background:#ffffff30;border-radius:9px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#77e6b2,#d8f49b);border-radius:9px}.status{font-size:10px;color:#d8f7ff;margin-top:4px}.interact{width:76px;height:54px;border-radius:14px;font-size:12px;color:#fff0c7;border:1px solid #ffe3a099;background:#65451dbb;backdrop-filter:blur(10px);pointer-events:auto}.inventory{position:absolute;top:182px;left:12px;padding:8px 10px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-size:10px;line-height:1.8;color:#e5f8ff;min-width:116px}.toast{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:12px;background:#102b46e8;border:1px solid #c7edff88;color:#fff;font-weight:800;font-size:13px;opacity:0;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}.weather{position:absolute;top:132px;right:12px;padding:7px 10px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-size:10px;color:#e5f8ff;max-width:180px}.wildlife{position:absolute;top:132px;left:12px;padding:7px 10px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-size:10px;color:#e5f8ff;max-width:150px}.centerhint{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:11px;color:#f4fbff;text-shadow:0 2px 5px #17334c;text-align:center;white-space:nowrap;pointer-events:none}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#0c2c46a8,#08243bd9);padding:20px;z-index:5}.panel{width:min(480px,100%);text-align:center;padding:28px 22px;border:1px solid #c7edff66;border-radius:24px;background:linear-gradient(145deg,#163b58ed,#0a2039f2);box-shadow:0 24px 90px #03132288}.eyebrow{font-size:11px;letter-spacing:3px;color:#a9dff6;font-weight:900}.panel h1{font-size:clamp(42px,12vw,68px);line-height:1;margin:12px 0;color:#f4fbff;text-shadow:0 0 28px #8adfff66;letter-spacing:4px}.panel p{font-size:14px;line-height:1.9;color:#d3eaf5}.start{border:0;border-radius:13px;padding:13px 30px;background:linear-gradient(135deg,#ffe7aa,#e9ae5c);color:#26354a;font-weight:950;font-size:16px;box-shadow:0 8px 24px #e9ae5c40}.fine{font-size:11px;color:#a8c9dc;margin-top:14px}.hidden{display:none!important}@media(min-width:800px){.controls{left:24px;right:24px}.pad{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px)}.jump{width:86px;height:86px}.objective{top:88px;right:24px}}
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div class="hud" id="hud">
+  <div class="top"><div class="brand">SKYBOUND<small>INFINITE SKY FRONTIER</small></div><div class="readout" id="readout">X 000 · Z 000<br>ISLAND 01</div></div>
+  <div class="objective">استكشف الجزر الطائرة. تحرّك واقفز وتسلق الحواف؛ العالم يتولد حولك باستمرار.</div><div class="weather" id="weatherStatus">الطقس: صافٍ · النهار</div><div class="wildlife" id="wildlifeStatus">الحياة البرية: تراقبك</div><div class="inventory" id="inventory">الحقيبة<br>🪵 خشب: 0<br>🪨 حجر: 0<br>💎 بلورات: 0<br>🧰 كنوز: 0</div><div class="toast" id="toast"></div><div class="meters">القدرة على التحمل<div class="meter"><i id="staminaFill"></i></div><div class="status" id="moveStatus">جاهز للاستكشاف</div></div>
+  <div class="controls"><div class="pad"><button class="key" data-d="up">▲</button><button class="key" data-d="left">◀</button><button class="key" data-d="down">▼</button><button class="key" data-d="right">▶</button></div><div style="display:flex;gap:8px;align-items:end"><button class="climb" id="climb">تسلّق</button><button class="interact" id="interact">تفاعل E</button><button class="jump" id="jump">قفز</button></div></div>
+  <div class="centerhint">WASD للحركة · Shift للجري · Space للقفز · E للتفاعل · اسحب لتدوير الكاميرا</div>
+</div>
+<div class="overlay" id="intro"><div class="panel"><div class="eyebrow">PROCEDURAL 3D EXPLORATION</div><h1>SKYBOUND</h1><p>عالم من الجزر المعلّقة فوق بحر من السحب. كل اتجاه يقودك إلى أراضٍ جديدة تُنشأ أثناء الاستكشاف.</p><button class="start" id="start">ابدأ الاستكشاف</button><div class="fine">نسخة تأسيس المحرك · عالم ثلاثي الأبعاد · توليد إجرائي</div></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+'use strict';
+const mount=document.querySelector('#world');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ccce8);scene.fog=new THREE.FogExp2(0x9bd5eb,0.00165);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,1400);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff6ff,0x536c68,2.0));const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(-90,150,70);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+// Dynamic sky, day/night cycle and lightweight weather simulation.
+const hemi=scene.children.find(o=>o.isHemisphereLight);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(8,16,12),new THREE.MeshBasicMaterial({color:0xe2efff,transparent:true,opacity:0.0}));
+scene.add(moon);
+const starPositions=[];
+for(let i=0;i<520;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=470;const q=Math.sqrt(1-u*u);starPositions.push(r*q*Math.cos(a),r*u,r*q*Math.sin(a));}
+const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xddeeff,size:1.35,transparent:true,opacity:0,depthWrite:false}));
+scene.add(stars);
+const rainCount=260,rainPositions=new Float32Array(rainCount*3);
+for(let i=0;i<rainCount;i++){rainPositions[i*3]=(Math.random()-.5)*130;rainPositions[i*3+1]=Math.random()*85;rainPositions[i*3+2]=(Math.random()-.5)*130;}
+const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb9e7ff,size:.24,transparent:true,opacity:0,depthWrite:false}));
+scene.add(rain);
+const weatherStatus=document.querySelector('#weatherStatus');
+const skyDay=new THREE.Color(0x8ccce8),skyDusk=new THREE.Color(0xd68b79),skyNight=new THREE.Color(0x101d3c);
+const fogDay=new THREE.Color(0x9bd5eb),fogNight=new THREE.Color(0x1b2948);
+let worldClock=0,weatherClock=0,weatherMode='clear',lightning=0,weatherSeed=1,lastRainX=0,lastRainZ=0;
+const weatherNames={clear:'صافٍ',rain:'ممطر',fog:'ضبابي',storm:'عاصفة'};
+function chooseWeather(){
+ weatherSeed=(weatherSeed*1664525+1013904223)>>>0;
+ const roll=weatherSeed/4294967296;
+ weatherMode=roll<.48?'clear':roll<.73?'rain':roll<.9?'fog':'storm';
+ weatherClock=0;
+}
+function updateWorldWeather(dt){
+ worldClock=(worldClock+dt/210)%(Math.PI*2);weatherClock+=dt;
+ if(weatherClock>48)chooseWeather();
+ const daylight=(Math.sin(worldClock-Math.PI/2)+1)*.5;
+ const warm=THREE.MathUtils.smoothstep(daylight,.05,.42);
+ const night=1-THREE.MathUtils.smoothstep(daylight,.12,.48);
+ const dusk=Math.max(0,1-Math.abs(daylight-.22)*5)*.7;
+ const sky=skyNight.clone().lerp(skyDusk,dusk).lerp(skyDay,warm);
+ const fogColor=fogNight.clone().lerp(fogDay,warm).lerp(skyDusk,dusk*.45);
+ let cloudDim=weatherMode==='fog'?.68:weatherMode==='storm'?.5:weatherMode==='rain'?.78:1;
+ sky.multiplyScalar(cloudDim);fogColor.multiplyScalar(cloudDim);
+ scene.background.copy(sky);scene.fog.color.copy(fogColor);
+ scene.fog.density=.00165*(weatherMode==='fog'?2.3:weatherMode==='storm'?1.65:weatherMode==='rain'?1.3:1);
+ const sunAngle=worldClock;
+ sun.position.set(Math.cos(sunAngle)*170,Math.sin(sunAngle)*190,70);
+ sun.intensity=(.12+daylight*2.25)*(weatherMode==='storm'?.55:weatherMode==='rain'?.78:1);
+ sun.color.set(daylight>.25?0xfff0d2:0x9eb9ff);
+ hemi.intensity=.28+daylight*1.75;
+ moon.position.set(-Math.cos(sunAngle)*180,Math.max(25,Math.sin(sunAngle+Math.PI)*190),-100);
+ moon.material.opacity=night;moon.visible=night>.08;
+ stars.material.opacity=night*.9;
+ const rainPower=weatherMode==='storm'?.9:weatherMode==='rain'?.55:0;
+ rain.material.opacity=rainPower;
+ rain.visible=rainPower>.01;
+ const arr=rainGeo.attributes.position.array;
+ for(let i=0;i<rainCount;i++){
+  const k=i*3;
+  arr[k]+=(weatherMode==='storm'?-.22:-.08)*dt*30;
+  arr[k+1]-=(weatherMode==='storm'?65:48)*dt;
+  arr[k+2]+=.12*dt*30;
+  if(arr[k+1]<-2){arr[k]=player.position.x+(Math.random()-.5)*110;arr[k+1]=55+Math.random()*35;arr[k+2]=player.position.z+(Math.random()-.5)*110;}
+ }
+ rainGeo.attributes.position.needsUpdate=true;
+ if(weatherMode==='storm'&&Math.random()<dt*.035)lightning=.16;
+ if(lightning>0){lightning-=dt;renderer.toneMappingExposure=1.55;}else renderer.toneMappingExposure=1.08;
+ weatherStatus.textContent=`الطقس: ${weatherNames[weatherMode]} · ${daylight>.55?'النهار':daylight>.28?'الغروب':'الليل'}`;
+}
+
+const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
+const grassMats=[mat(0x6fba76),mat(0x7ec77d),mat(0x5da96e),mat(0x8bc879)];const rockMats=[mat(0x687e83),mat(0x526b75),mat(0x829394)];const trunkMat=mat(0x76543c),leafMats=[mat(0x347e62),mat(0x438e67),mat(0x5b9d70)];const cloudMat=new THREE.MeshStandardMaterial({color:0xf1fbff,roughness:1,transparent:true,opacity:.76});
+const islandGroup=new THREE.Group();scene.add(islandGroup);const cloudGroup=new THREE.Group();scene.add(cloudGroup);
+const tile=112,visibleRadius=2,islands=new Map();let worldSeed=78431;
+function hash(x,z,s=0){let n=Math.imul(x^worldSeed,374761393)+Math.imul(z+s,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
+function rngFor(x,z){let seed=(Math.floor(hash(x,z)*1e9)>>>0)||1;return()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967295;};}
+function makeIsland(ix,iz){
+ const rand=rngFor(ix,iz),group=new THREE.Group(),cx=ix*tile,cz=iz*tile;
+ // Each coordinate deterministically selects a different island archetype and biome.
+ const archetype=Math.floor(rand()*5),biomeIndex=Math.floor(rand()*4);
+ const biomes=[
+  {name:'Emerald',grass:[0x6fba76,0x7ec77d,0x5da96e,0x8bc879],rock:[0x687e83,0x526b75,0x829394],leaf:[0x347e62,0x438e67,0x5b9d70],trunk:0x76543c},
+  {name:'Amber',grass:[0xb8a45e,0xc7b76b,0x9d874c,0xd0bd79],rock:[0x88765d,0x76644f,0xa18c6d],leaf:[0x8c8a45,0xa39a4d,0xb3a65b],trunk:0x71543b},
+  {name:'Frost',grass:[0x9bc5c5,0xb5d6d1,0x7eaaa9,0xd0e2d9],rock:[0x718b9a,0x5e7788,0xa4b9c0],leaf:[0x477f83,0x5d9997,0x80b3aa],trunk:0x657b7b},
+  {name:'Mystic',grass:[0x8b82b9,0xa093c9,0x746ca8,0xb0a2d0],rock:[0x655e83,0x514d72,0x83799b],leaf:[0x557b82,0x668f91,0x7b9f9c],trunk:0x594d66}
+ ];
+ const biome=biomes[biomeIndex],grassPalette=biome.grass.map(c=>new THREE.Color(c));
+ const radius=34+rand()*20,height=7+rand()*5.5,shapeX=.82+rand()*.36,shapeZ=.82+rand()*.36;
+ group.position.set(cx,0,cz);
+ const seg=48,rings=9,positions=[],indices=[],colors=[];
+ function edgeShape(a){
+  const wave=1+.075*Math.sin(a*(3+archetype)+ix*.7)+.045*Math.cos(a*(5+biomeIndex)+iz*.9);
+  if(archetype===1)return wave*(.88+.12*Math.cos(a*2)); // broad oval
+  if(archetype===2)return wave*(.92+.13*Math.pow(Math.max(0,Math.cos(a*4)),2)); // four lobes
+  if(archetype===3)return wave*(.94+.07*Math.sin(a*9+ix)); // broken cliff rim
+  if(archetype===4)return wave*(.9+.1*Math.cos(a*3+1.2));
+  return wave;
+ }
+ function surfaceY(t,a){
+  const edge=archetype===3?1.35:0.45;
+  let y=height;
+  if(archetype===0)y+=Math.sin(a*3+ix)*t*.7+Math.cos(a*5+iz)*t*.35; // rolling
+  if(archetype===1)y+=Math.sin(a*2+ix)*t*.45;
+  if(archetype===2)y+=Math.sin(a*4+ix+iz)*t*.55;
+  if(archetype===3)y-=edge*Math.pow(t,5); // raised plateau with steep outer rim
+  if(archetype===4)y+=Math.sin(t*Math.PI*2)*.65; // shallow ring-like island
+  if(t>.72)y-=.55*Math.pow((t-.72)/.28,2);
+  return y;
+ }
+ for(let r=0;r<=rings;r++){
+  const t=r/rings;
+  for(let i=0;i<seg;i++){
+   const a=i/seg*Math.PI*2,edge=radius*edgeShape(a),rr=t*edge;
+   const x=Math.cos(a)*rr*shapeX,z=Math.sin(a)*rr*shapeZ,y=surfaceY(t,a);
+   positions.push(x,y,z);
+   const band=Math.min(3,Math.floor((t*2.7+rand()*.25)));
+   const c=grassPalette[band];colors.push(c.r,c.g,c.b);
+  }
+ }
+ for(let r=0;r<rings;r++)for(let i=0;i<seg;i++){
+  const a=r*seg+i,b=r*seg+(i+1)%seg,c=(r+1)*seg+i,d=(r+1)*seg+(i+1)%seg;
+  indices.push(a,b,c,b,d,c);
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const top=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:archetype===3}));top.receiveShadow=true;top.castShadow=true;group.add(top);
+ // Rock underside varies in depth and silhouette by archetype.
+ const rockMatsLocal=biome.rock.map(c=>mat(c));
+ const rockGeo=new THREE.ConeGeometry(radius*(archetype===2?.72:.84),18+rand()*18,seg,5);
+ const rock=new THREE.Mesh(rockGeo,rockMatsLocal[Math.floor(rand()*rockMatsLocal.length)]);
+ rock.position.y=height-(rockGeo.parameters.height/2)-.5;rock.scale.set(shapeX,1,shapeZ);rock.rotation.y=rand()*Math.PI;rock.castShadow=true;rock.receiveShadow=true;group.add(rock);
+ const leafMatsLocal=biome.leaf.map(c=>mat(c)),trunkMatLocal=mat(biome.trunk);
+ // Vegetation density and silhouette depend on biome and island type.
+ const treeCount=(biomeIndex===2?4:7)+Math.floor(rand()*7);
+ for(let i=0;i<treeCount;i++){
+  const a=rand()*Math.PI*2,d=radius*(.22+rand()*.59),x=Math.cos(a)*d*shapeX,z=Math.sin(a)*d*shapeZ;
+  if(Math.hypot(x,z)<12)continue;
+  const tree=new THREE.Group(),trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35,.65,3.5+rand()*1.5,6),trunkMatLocal);
+  trunk.position.y=height+1.8;trunk.castShadow=true;tree.add(trunk);
+  let crown;
+  if(biomeIndex===1){crown=new THREE.Mesh(new THREE.SphereGeometry(2.5+rand()*1.4,8,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
+  else if(biomeIndex===2){crown=new THREE.Mesh(new THREE.ConeGeometry(2.5+rand(),7+rand()*3,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
+  else {crown=new THREE.Mesh(new THREE.ConeGeometry(3+rand()*1.5,7+rand()*3,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
+  crown.position.y=height+6.5;crown.castShadow=true;tree.add(crown);tree.position.set(x,0,z);tree.rotation.y=rand()*Math.PI*2;group.add(tree);resources.push({type:'tree',object:tree,x:tree.position.x,z:tree.position.z,active:true});
+ }
+ // Boulder clusters and biome-specific landmarks make islands recognizable.
+ for(let i=0;i<4+Math.floor(rand()*4);i++){
+  const a=rand()*Math.PI*2,d=radius*(.3+rand()*.57),boulder=new THREE.Mesh(new THREE.DodecahedronGeometry(1.2+rand()*2.4,0),rockMatsLocal[Math.floor(rand()*rockMatsLocal.length)]);
+  boulder.position.set(Math.cos(a)*d*shapeX,height+.35,Math.sin(a)*d*shapeZ);boulder.scale.set(1,.55+rand()*.65,1);boulder.rotation.set(rand(),rand()*Math.PI,rand());boulder.castShadow=true;group.add(boulder);resources.push({type:'rock',object:boulder,x:boulder.position.x,z:boulder.position.z,active:true});
+ }
+ if(rand()>.35){
+  const landmark=new THREE.Group(),stone=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.8,5+rand()*5,6),rockMatsLocal[0]);
+  stone.position.y=height+2.5;stone.castShadow=true;landmark.add(stone);
+  const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.4,0),new THREE.MeshStandardMaterial({color:biomeIndex===2?0xb7f5ff:biomeIndex===3?0xc4a6ff:0x9be9dc,emissive:biomeIndex===3?0x35205a:0x123b36,roughness:.3,metalness:.12}));
+  crystal.position.y=height+6;crystal.scale.y=1.8;landmark.add(crystal);
+  const a=rand()*Math.PI*2,d=radius*.25;landmark.position.set(Math.cos(a)*d,0,Math.sin(a)*d);group.add(landmark);
+ }
+ // A small treasure cache and a concealed crystal grotto are generated per island.
+ const chest=new THREE.Group();
+ const chestBase=new THREE.Mesh(new THREE.BoxGeometry(2.8,1.65,2),mat(0x79502f,.65));
+ chestBase.position.y=height+1;chest.add(chestBase);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(2.9,.65,2.1),mat(0xb78343,.55));
+ lid.position.set(0,height+2.12,-.05);chest.add(lid);
+ const clasp=new THREE.Mesh(new THREE.BoxGeometry(.35,.55,.12),mat(0xf2d47b,.35));
+ clasp.position.set(0,height+1.55,1.06);chest.add(clasp);
+ const chestAngle=rand()*Math.PI*2,chestDist=radius*.34;
+ chest.position.set(Math.cos(chestAngle)*chestDist,0,Math.sin(chestAngle)*chestDist);
+ chest.rotation.y=rand()*Math.PI*2;group.add(chest);
+ resources.push({type:'chest',object:chest,x:chest.position.x,z:chest.position.z,active:true});
+ const secret=new THREE.Group();
+ const archMat=mat(biomeIndex===3?0x9e8bd6:biomeIndex===2?0x9ccbd8:0x9d9a83,.55);
+ const arch=new THREE.Mesh(new THREE.TorusGeometry(4.2,.55,8,18,Math.PI),archMat);
+ arch.position.y=height+4.3;arch.rotation.z=Math.PI;secret.add(arch);
+ const secretCrystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.5,1),new THREE.MeshStandardMaterial({color:biomeIndex===3?0xc9a4ff:0x91f0e0,emissive:biomeIndex===3?0x563080:0x16483d,emissiveIntensity:1.4,roughness:.25}));
+ secretCrystal.position.set(0,height+2.2,0);secret.add(secretCrystal);
+ const secretAngle=rand()*Math.PI*2,secretDist=radius*.7;
+ secret.position.set(Math.cos(secretAngle)*secretDist,0,Math.sin(secretAngle)*secretDist);
+ secret.rotation.y=secretAngle;group.add(secret);
+ resources.push({type:'secret',object:secret,x:secret.position.x,z:secret.position.z,active:true});
+ // Living wildlife: biome-specific ground creatures with autonomous wandering and flee responses.
+ const resources=[];
+ const fauna=[];
+ const creaturePalette=[
+  {body:0x9b754c,accent:0xe7d1a8}, // forest deer
+  {body:0xb88a4e,accent:0xf0d8a0}, // amber fox
+  {body:0xdce9eb,accent:0x789ca9}, // frost hare
+  {body:0x8b78b8,accent:0xd9c5ff}  // mystic wisp-beast
+ ];
+ const species=['غزال','ثعلب','أرنب ثلجي','كائن ضوئي'];
+ const faunaCount=2+Math.floor(rand()*3);
+ for(let n=0;n<faunaCount;n++){
+  const a=rand()*Math.PI*2,d=radius*(.18+rand()*.42);
+  const animal=new THREE.Group(),palette=creaturePalette[biomeIndex];
+  const bodyMat=mat(palette.body,.88),accentMat=mat(palette.accent,.8);
+  const torso=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),bodyMat);
+  torso.scale.set(1.15,.66,.58);torso.position.y=height+1.35;animal.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.43,8,7),accentMat);
+  head.position.set(0,height+1.85,.83);animal.add(head);
+  const earGeo=new THREE.ConeGeometry(.13,.65,5);
+  for(const side of [-1,1]){const ear=new THREE.Mesh(earGeo,accentMat);ear.position.set(side*.25,height+2.35,.82);ear.rotation.z=side*-.18;animal.add(ear);}
+  const legs=[];
+  for(const lx of [-.62,.62])for(const lz of [-.32,.32]){
+   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.78,5),bodyMat);
+   leg.position.set(lx,height+.48,lz);animal.add(leg);legs.push(leg);
+  }
+  const tail=new THREE.Mesh(new THREE.SphereGeometry(.25,7,6),accentMat);tail.position.set(0,height+1.45,-.92);animal.add(tail);
+  animal.position.set(Math.cos(a)*d,0,Math.sin(a)*d);animal.rotation.y=rand()*Math.PI*2;group.add(animal);
+  fauna.push({kind:'ground',object:animal,homeX:animal.position.x,homeZ:animal.position.z,
+   angle:rand()*Math.PI*2,speed:2.1+rand()*1.1,phase:rand()*6.28,legs,
+   flee:0,bodyY:height+1.35,species:species[biomeIndex],bodyMat,accentMat});
+ }
+ // Small flocks of birds circle above each island and scatter when the explorer approaches.
+ const flock=[];
+ const birdMat=new THREE.MeshStandardMaterial({color:biomeIndex===2?0xe7f5fa:biomeIndex===3?0xc9b5ff:0x344f68,roughness:.75,side:THREE.DoubleSide});
+ const birdCount=3+Math.floor(rand()*4);
+ for(let b=0;b<birdCount;b++){
+  const bird=new THREE.Group(),wingGeo=new THREE.BufferGeometry();
+  const wingShape=new THREE.Shape();wingShape.moveTo(0,0);wingShape.quadraticCurveTo(.9,.55,1.65,.08);wingShape.quadraticCurveTo(.85,.12,0,0);
+  const wingGeom=new THREE.ShapeGeometry(wingShape);
+  const leftWing=new THREE.Mesh(wingGeom,birdMat),rightWing=new THREE.Mesh(wingGeom,birdMat);
+  leftWing.position.x=-.12;rightWing.position.x=.12;rightWing.scale.x=-1;
+  bird.add(leftWing,rightWing);bird.scale.setScalar(.65+rand()*.35);
+  const phase=rand()*Math.PI*2,orbit=radius*(.55+rand()*.28);
+  bird.position.set(Math.cos(phase)*orbit,height+17+rand()*9,Math.sin(phase)*orbit);
+  group.add(bird);flock.push({object:bird,phase,orbit,speed:.28+rand()*.2,wing:leftWing,wing2:rightWing,scatter:0});
+ }
+ const faunaData={fauna,flock};
+ // Simple connecting causeways remain aligned to the grid so traversal stays continuous.
+ for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const bridge=new THREE.Mesh(new THREE.BoxGeometry(dx?tile-2:7,1.25,dz?tile-2:7),mat(biomeIndex===1?0x9b815b:biomeIndex===2?0x9bb7bd:0x9a8060));
+  bridge.position.set(dx*tile/2,height-.8,dz*tile/2);bridge.castShadow=true;bridge.receiveShadow=true;group.add(bridge);
+ }
+ const data={group,ix,iz,radius,height,cx,cz,shapeX,shapeZ,archetype,biome:biome.name,faunaData,resources};
+ islandGroup.add(group);islands.set(`${ix},${iz}`,data);return data;
+}
+function ensureWorld(){const ix=Math.round(player.position.x/tile),iz=Math.round(player.position.z/tile);for(let x=ix-visibleRadius;x<=ix+visibleRadius;x++)for(let z=iz-visibleRadius;z<=iz+visibleRadius;z++){const k=`${x},${z}`;if(!islands.has(k))makeIsland(x,z);}for(const [k,v] of islands){if(Math.abs(v.ix-ix)>visibleRadius+1||Math.abs(v.iz-iz)>visibleRadius+1){islandGroup.remove(v.group);v.group.traverse(o=>{if(o.geometry)o.geometry.dispose();});islands.delete(k);}}}
+// Update autonomous wildlife. Ground creatures wander within safe island bounds and flee nearby players.
+const wildlifeStatus=document.querySelector('#wildlifeStatus');
+let wildlifeMessageTimer=0;
+function updateWildlife(dt){
+ let nearby=0,spooked=0;
+ for(const island of islands.values()){
+  const dx=player.position.x-island.cx,dz=player.position.z-island.cz;
+  const playerDist=Math.hypot(dx,dz);
+  for(const animal of island.faunaData.fauna){
+   const obj=animal.object,px=island.cx+obj.position.x,pz=island.cz+obj.position.z;
+   const toPlayerX=px-player.position.x,toPlayerZ=pz-player.position.z;
+   const dist=Math.hypot(toPlayerX,toPlayerZ);
+   if(dist<25)nearby++;
+   if(dist<13){animal.flee=Math.min(1,animal.flee+dt*2.8);spooked++;}
+   else animal.flee=Math.max(0,animal.flee-dt*.45);
+   animal.phase+=dt*(animal.flee>0?8:2.2);
+   if(animal.flee>.05){
+    const inv=1/Math.max(1,dist);animal.angle=Math.atan2(toPlayerX*inv,toPlayerZ*inv);
+    obj.rotation.y=THREE.MathUtils.damp(obj.rotation.y,animal.angle,7,dt);
+    const step=(animal.speed+5*animal.flee)*dt;
+    obj.position.x+=Math.sin(animal.angle)*step;obj.position.z+=Math.cos(animal.angle)*step;
+   }else{
+    if(Math.random()<dt*.22)animal.angle+=(Math.random()-.5)*1.8;
+    const tx=animal.homeX+Math.sin(animal.angle)*7,tz=animal.homeZ+Math.cos(animal.angle)*7;
+    obj.position.x=THREE.MathUtils.damp(obj.position.x,tx,1.2,dt);
+    obj.position.z=THREE.MathUtils.damp(obj.position.z,tz,1.2,dt);
+    obj.rotation.y=THREE.MathUtils.damp(obj.rotation.y,animal.angle,2.2,dt);
+   }
+   const localDist=Math.hypot(obj.position.x,obj.position.z);
+   if(localDist>island.radius*.68){const a=Math.atan2(obj.position.x,obj.position.z);animal.angle=a+Math.PI;obj.position.x*=.985;obj.position.z*=.985;}
+   const stride=Math.sin(animal.phase)*(.12+animal.flee*.34);
+   animal.legs.forEach((leg,i)=>leg.rotation.x=(i%2?1:-1)*stride);
+   obj.position.y=Math.sin(animal.phase*2)*.055;
+  }
+  for(const bird of island.faunaData.flock){
+   const b=bird.object,dxp=player.position.x-(island.cx+b.position.x),dzp=player.position.z-(island.cz+b.position.z);
+   const bd=Math.hypot(dxp,dzp);
+   if(bd<22)bird.scatter=Math.min(1,bird.scatter+dt*2.1);else bird.scatter=Math.max(0,bird.scatter-dt*.35);
+   bird.phase+=dt*(bird.speed+bird.scatter*1.4);
+   const orbit=bird.orbit+bird.scatter*18;
+   const targetX=Math.cos(bird.phase)*orbit+(bird.scatter?Math.sign(-dxp)*12:0);
+   const targetZ=Math.sin(bird.phase)*orbit+(bird.scatter?Math.sign(-dzp)*12:0);
+   b.position.x=THREE.MathUtils.damp(b.position.x,targetX,2.2,dt);
+   b.position.z=THREE.MathUtils.damp(b.position.z,targetZ,2.2,dt);
+   b.position.y= island.height+18+Math.sin(bird.phase*2)*1.6+bird.scatter*9;
+   b.rotation.y=Math.atan2(targetX-b.position.x,targetZ-b.position.z);
+   const flap=Math.sin(bird.phase*8)*(.35+bird.scatter*.4);
+   bird.wing.rotation.z=flap;bird.wing2.rotation.z=-flap;
+  }
+ }
+ if(wildlifeMessageTimer>0)wildlifeMessageTimer-=dt;
+ if(spooked){wildlifeStatus.textContent='الحياة البرية: الكائنات تهرب!';wildlifeMessageTimer=.5;}
+ else if(nearby){wildlifeStatus.textContent='الحياة البرية: كائنات قريبة';}
+ else wildlifeStatus.textContent='الحياة البرية: الطيور تحلّق';
+}
+// Soft cloud banks beneath and around the islands.
+for(let i=0;i<34;i++){const cloud=new THREE.Group(),rand=rngFor(i,991);for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(9+rand()*12,10,8),cloudMat);puff.position.set((rand()-.5)*22,(rand()-.5)*5,(rand()-.5)*18);puff.scale.y=.42;puff.receiveShadow=true;cloud.add(puff);}cloud.position.set((rand()-.5)*900,-28+rand()*22,(rand()-.5)*900);cloudGroup.add(cloud);}
+// Exploration inventory and contextual interaction system.
+const inventory={wood:0,stone:0,crystal:0,treasure:0,secrets:0};
+const inventoryEl=document.querySelector('#inventory'),toastEl=document.querySelector('#toast');
+let toastUntil=0;
+function showToast(message){toastEl.textContent=message;toastEl.classList.add('show');toastUntil=performance.now()+1700;}
+function renderInventory(){inventoryEl.innerHTML=`الحقيبة<br>🪵 خشب: ${inventory.wood}<br>🪨 حجر: ${inventory.stone}<br>💎 بلورات: ${inventory.crystal}<br>🧰 كنوز: ${inventory.treasure}<br>✦ أسرار: ${inventory.secrets}`;}
+function nearestResource(){
+ let found=null,best=9.5;
+ for(const island of islands.values())for(const item of island.resources){
+  if(!item.active)continue;
+  const wx=island.cx+item.x,wz=island.cz+item.z;
+  const d=Math.hypot(player.position.x-wx,player.position.z-wz);
+  if(d<best){best=d;found={item,island,d};}
+ }
+ return found;
+}
+function interact(){
+ const target=nearestResource();
+ if(!target){showToast('لا يوجد شيء للتفاعل بالقرب منك');return;}
+ const {item,island}=target;
+ if(item.type==='tree'){
+  inventory.wood+=3;island.group.remove(item.object);item.object.traverse(o=>{if(o.geometry)o.geometry.dispose();});item.active=false;
+  showToast('قطعت الشجرة: +3 خشب');
+ }else if(item.type==='rock'){
+  inventory.stone+=2;island.group.remove(item.object);item.object.traverse(o=>{if(o.geometry)o.geometry.dispose();});item.active=false;
+  showToast('استخرجت الحجر: +2 حجر');
+ }else if(item.type==='chest'){
+  inventory.treasure+=1;inventory.crystal+=2;item.active=false;
+  const lid=item.object.children[1];lid.rotation.x=-1.05;lid.position.y+=.45;
+  showToast('وجدت صندوق كنز: +2 بلورة وكنز!');
+ }else if(item.type==='secret'){
+  inventory.secrets+=1;inventory.crystal+=5;item.active=false;
+  showToast('اكتشفت ملاذاً سرياً: +5 بلورات!');
+ }
+ renderInventory();
+}
+renderInventory();
+// Player avatar and shadow marker.
+const player=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(1.05,2.25,4,8),mat(0x285b78,.55));body.position.y=2.45;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.78,14,12),mat(0xf0c79e));head.position.y=4.45;head.castShadow=true;player.add(head);
+const scarf=new THREE.Mesh(new THREE.BoxGeometry(1.75,.42,.68),mat(0xe6a95e));scarf.position.set(0,3.45,-.15);player.add(scarf);
+const limbMat=mat(0x24485e,.7),bootMat=mat(0x293642,.8);const limbs=[];
+function addLimb(x,y,length,radius,material){const pivot=new THREE.Group();pivot.position.set(x,y,0);const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(radius,length,3,7),material);mesh.position.y=-length*.42;mesh.castShadow=true;pivot.add(mesh);player.add(pivot);limbs.push(pivot);return pivot;}
+const armL=addLimb(-1.05,3.35,1.45,.29,limbMat),armR=addLimb(1.05,3.35,1.45,.29,limbMat);const legL=addLimb(-.48,1.45,1.55,.34,bootMat),legR=addLimb(.48,1.45,1.55,.34,bootMat);scene.add(player);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.4,20),new THREE.MeshBasicMaterial({color:0x183b4b,transparent:true,opacity:.2,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.15;scene.add(shadow);
+player.position.set(0,16,0);const velocity=new THREE.Vector3();let grounded=false,started=false,last=performance.now(),cameraYaw=0,cameraPitch=.28,cameraDistance=19,stamina=100,coyote=0,climbFlash=0,animClock=0;const keys=new Set();const readout=document.querySelector('#readout'),staminaFill=document.querySelector('#staminaFill'),moveStatus=document.querySelector('#moveStatus');
+function groundAt(x,z){const ix=Math.round(x/tile),iz=Math.round(z/tile);let best=null;for(let a=ix-1;a<=ix+1;a++)for(let b=iz-1;b<=iz+1;b++){const d=islands.get(`${a},${b}`);if(!d)continue;const dx=x-d.cx,dz=z-d.cz,dist=Math.hypot(dx,dz);const onIsland=dist<d.radius*.985;const onBridge=(Math.abs(dz)<4&&Math.abs(dx)<tile/2+1)||(Math.abs(dx)<4&&Math.abs(dz)<tile/2+1);if((onIsland||onBridge)&&(!best||d.height>best.height))best=d;}return best;}
+function tryClimb(){
+ const candidates=[...islands.values()];let best=null,bestDist=Infinity;
+ for(const d of candidates){const dx=player.position.x-d.cx,dz=player.position.z-d.cz,dist=Math.hypot(dx,dz);if(dist>d.radius+7||dist<d.radius*.78)continue;const vertical=d.height+1.1-player.position.y;if(vertical<-.8||vertical>6.5)continue;if(dist<bestDist){best=d;bestDist=dist;}}
+ if(!best)return false;const dx=player.position.x-best.cx,dz=player.position.z-best.cz,len=Math.max(1,Math.hypot(dx,dz));const targetR=Math.min(best.radius-5,Math.max(10,len-5));player.position.x=best.cx+dx/len*targetR;player.position.z=best.cz+dz/len*targetR;player.position.y=best.height+1.1;velocity.set(0,0,0);grounded=true;climbFlash=.55;return true;
+}
+function move(dt){
+ const forward=new THREE.Vector3(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw)),right=new THREE.Vector3(Math.cos(cameraYaw),0,-Math.sin(cameraYaw));const wish=new THREE.Vector3();
+ if(keys.has('up'))wish.add(forward);if(keys.has('down'))wish.sub(forward);if(keys.has('right'))wish.add(right);if(keys.has('left'))wish.sub(right);
+ const moving=wish.lengthSq()>.001;const sprint=keys.has('shift')&&moving&&stamina>1;const speed=sprint?21:13;
+ if(moving){wish.normalize();velocity.x=THREE.MathUtils.damp(velocity.x,wish.x*speed, sprint?11:8,dt);velocity.z=THREE.MathUtils.damp(velocity.z,wish.z*speed,sprint?11:8,dt);player.rotation.y=Math.atan2(wish.x,wish.z);}else{velocity.x=THREE.MathUtils.damp(velocity.x,0,7,dt);velocity.z=THREE.MathUtils.damp(velocity.z,0,7,dt);}
+ stamina=THREE.MathUtils.clamp(stamina+(sprint?-31:19)*dt,0,100);staminaFill.style.width=stamina+'%';moveStatus.textContent=climbFlash>0?'تسلّق!':sprint?'جري':grounded?'استكشاف':'في الهواء';climbFlash=Math.max(0,climbFlash-dt);
+ player.position.x+=velocity.x*dt;player.position.z+=velocity.z*dt;velocity.y-=27*dt;player.position.y+=velocity.y*dt;
+ const platform=groundAt(player.position.x,player.position.z);
+ if(platform&&velocity.y<=0&&player.position.y<=platform.height+1.1){player.position.y=platform.height+1.1;velocity.y=0;grounded=true;}else grounded=false;
+ if(grounded)coyote=.13;else coyote=Math.max(0,coyote-dt);
+ if(player.position.y< -65){player.position.set(0,16,0);velocity.set(0,0,0);stamina=Math.max(stamina,35);}
+ const horizontal=Math.hypot(velocity.x,velocity.z);animClock+=dt*(sprint?13:8);const swing=moving&&grounded?Math.sin(animClock)*Math.min(1,horizontal/7)*.62:0;legL.rotation.x=swing;legR.rotation.x=-swing;armL.rotation.x=-swing*.8;armR.rotation.x=swing*.8;body.rotation.z=moving&&grounded?Math.sin(animClock*2)*.035:0;body.position.y=2.45+(grounded&&moving?Math.abs(Math.sin(animClock*2))*.09:0);
+ shadow.position.set(player.position.x,.18,player.position.z);shadow.material.opacity=THREE.MathUtils.clamp(1-(player.position.y-(platform?.height??0))*.06,.08,.22);
+}
+function jump(){if(grounded||coyote>0){velocity.y=14.2;grounded=false;coyote=0;}else if(tryClimb()){} }
+function climb(){if(!grounded)tryClimb();}
+
+function updateCamera(dt){const target=new THREE.Vector3(player.position.x,player.position.y+2.4,player.position.z);const distance=cameraDistance;const horiz=Math.cos(cameraPitch)*distance;const desired=new THREE.Vector3(target.x+Math.sin(cameraYaw)*horiz,target.y+Math.sin(cameraPitch)*distance+5,target.z+Math.cos(cameraYaw)*horiz);camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target);}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started){move(dt);ensureWorld();updateWorldWeather(dt);updateWildlife(dt);updateCamera(dt);const target=nearestResource();document.querySelector('#interact').textContent=target?({tree:'قطع',rock:'تعدين',chest:'فتح',secret:'اكتشاف'}[target.item.type]):'تفاعل E';if(performance.now()>toastUntil)toastEl.classList.remove('show');const ix=Math.round(player.position.x/tile),iz=Math.round(player.position.z/tile);const here=islands.get(`${ix},${iz}`);readout.innerHTML=`X ${Math.round(player.position.x)} · Z ${Math.round(player.position.z)}<br>${here?here.biome.toUpperCase()+' · ':''}ISLAND ${String((Math.abs(ix*31+iz*17)%999)+1).padStart(3,'0')}`;}else{camera.position.set(0,36,72);camera.lookAt(0,5,0);}if(!started)updateWorldWeather(dt);renderer.render(scene,camera);}
+ensureWorld();requestAnimationFrame(animate);
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',resize);
+addEventListener('keydown',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){keys.add(map[e.key]);e.preventDefault();}if(e.code==='Space'){jump();e.preventDefault();}if(e.key==='Shift')keys.add('shift');if(e.code==='KeyE')interact();if(e.code==='KeyQ')climb();});addEventListener('keyup',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys.delete(map[e.key]);if(e.key==='Shift')keys.delete('shift');});
+document.querySelectorAll('.key').forEach(btn=>{const d=btn.dataset.d;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(d);btn.setPointerCapture(e.pointerId);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,e=>{e.preventDefault();keys.delete(d);});});const jumpBtn=document.querySelector('#jump');jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();jump();});const climbBtn=document.querySelector('#climb');climbBtn.addEventListener('pointerdown',e=>{e.preventDefault();climb();});document.querySelector('#interact').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+let drag=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};renderer.domElement.setPointerCapture(e.pointerId);});renderer.domElement.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.003,-.08,.72);drag.x=e.clientX;drag.y=e.clientY;});for(const ev of ['pointerup','pointercancel','lostpointercapture'])renderer.domElement.addEventListener(ev,()=>drag=null);renderer.domElement.addEventListener('wheel',e=>{cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.018,10,32);},{passive:true});let pinchStart=0;renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length===2)pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStart){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=THREE.MathUtils.clamp(cameraDistance+(pinchStart-d)*.035,10,32);pinchStart=d;}},{passive:true});
+document.querySelector('#start').addEventListener('click',()=>{started=true;document.querySelector('#intro').classList.add('hidden');player.position.set(0,16,0);});
+</script>
+</body></html>
