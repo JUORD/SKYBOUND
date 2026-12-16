@@ -163,7 +163,7 @@ function makeIsland(ix,iz){
   if(biomeIndex===1){crown=new THREE.Mesh(new THREE.SphereGeometry(2.5+rand()*1.4,8,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
   else if(biomeIndex===2){crown=new THREE.Mesh(new THREE.ConeGeometry(2.5+rand(),7+rand()*3,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
   else {crown=new THREE.Mesh(new THREE.ConeGeometry(3+rand()*1.5,7+rand()*3,7),leafMatsLocal[Math.floor(rand()*leafMatsLocal.length)]);}
-  crown.position.y=height+6.5;crown.castShadow=true;tree.add(crown);tree.position.set(x,0,z);tree.rotation.y=rand()*Math.PI*2;group.add(tree);resources.push({type:'tree',object:tree,x:tree.position.x,z:tree.position.z,active:true});
+  crown.position.y=height+6.5;crown.castShadow=true;tree.add(crown);tree.position.set(x,0,z);tree.rotation.y=rand()*Math.PI*2;tree.userData.swayPhase=rand()*Math.PI*2;tree.userData.swayBase=tree.rotation.z;group.add(tree);resources.push({type:'tree',object:tree,x:tree.position.x,z:tree.position.z,active:true});
  }
  // Edible berry shrubs and freshwater springs support survival.
  for(let n=0;n<3;n++){
@@ -325,6 +325,23 @@ function updateWildlife(dt){
  else if(nearby){wildlifeStatus.textContent='الحياة البرية: كائنات قريبة';}
  else wildlifeStatus.textContent='الحياة البرية: الطيور تحلّق';
 }
+// Lightweight proximity reactions: nearby trees sway; distant islands are skipped.
+let environmentClock=0;
+function updateEnvironmentReactions(dt){
+ environmentClock+=dt;
+ for(const island of islands.values()){
+  const dx=player.position.x-island.cx,dz=player.position.z-island.cz;
+  if(dx*dx+dz*dz>tile*tile*1.15*1.15)continue;
+  for(const item of island.resources){
+   if(item.type!=='tree'||!item.active)continue;
+   const tx=island.cx+item.x,tz=island.cz+item.z;
+   const rx=player.position.x-tx,rz=player.position.z-tz,distSq=rx*rx+rz*rz;
+   const influence=distSq<400?(1-Math.sqrt(distSq)/20):0;
+   const sway=Math.sin(environmentClock*2.1+(item.object.userData.swayPhase||0))*.035*influence;
+   item.object.rotation.z=THREE.MathUtils.damp(item.object.rotation.z,(item.object.userData.swayBase||0)+sway,5,dt);
+  }
+ }
+}
 // Soft cloud banks beneath and around the islands.
 for(let i=0;i<(lowPowerMode?14:34);i++){const cloud=new THREE.Group(),rand=rngFor(i,991);for(let j=0;j<(lowPowerMode?3:5);j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(9+rand()*12,lowPowerMode?8:10,lowPowerMode?6:8),cloudMat);puff.position.set((rand()-.5)*22,(rand()-.5)*5,(rand()-.5)*18);puff.scale.y=.42;puff.receiveShadow=true;cloud.add(puff);}cloud.position.set((rand()-.5)*900,-28+rand()*22,(rand()-.5)*900);cloudGroup.add(cloud);}
 // Exploration inventory and contextual interaction system.
@@ -407,7 +424,7 @@ function jump(){if(grounded||coyote>0){velocity.y=14.2;grounded=false;coyote=0;}
 function climb(){if(!grounded)tryClimb();}
 
 function updateCamera(dt){const target=new THREE.Vector3(player.position.x,player.position.y+2.4,player.position.z);const distance=cameraDistance;const horiz=Math.cos(cameraPitch)*distance;const desired=new THREE.Vector3(target.x+Math.sin(cameraYaw)*horiz,target.y+Math.sin(cameraPitch)*distance+5,target.z+Math.cos(cameraYaw)*horiz);camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target);}
-function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started){move(dt);updateSurvival(dt);ensureWorld();updateWorldWeather(dt);updateWildlife(dt);updateCamera(dt);const target=nearestResource();document.querySelector('#interact').textContent=target?({tree:'قطع',rock:'تعدين',chest:'فتح',secret:'اكتشاف',berry:'جمع توت',spring:'شرب ماء'}[target.item.type]):'تفاعل E';if(performance.now()>toastUntil)toastEl.classList.remove('show');const ix=Math.round(player.position.x/tile),iz=Math.round(player.position.z/tile);const here=islands.get(`${ix},${iz}`);readout.innerHTML=`X ${Math.round(player.position.x)} · Z ${Math.round(player.position.z)}<br>${here?here.biome.toUpperCase()+' · ':''}ISLAND ${String((Math.abs(ix*31+iz*17)%999)+1).padStart(3,'0')}`;}else{camera.position.set(0,36,72);camera.lookAt(0,5,0);}if(!started)updateWorldWeather(dt);renderer.render(scene,camera);}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started){move(dt);updateSurvival(dt);ensureWorld();updateWorldWeather(dt);updateWildlife(dt);updateEnvironmentReactions(dt);updateCamera(dt);const target=nearestResource();document.querySelector('#interact').textContent=target?({tree:'قطع',rock:'تعدين',chest:'فتح',secret:'اكتشاف',berry:'جمع توت',spring:'شرب ماء'}[target.item.type]):'تفاعل E';if(performance.now()>toastUntil)toastEl.classList.remove('show');const ix=Math.round(player.position.x/tile),iz=Math.round(player.position.z/tile);const here=islands.get(`${ix},${iz}`);readout.innerHTML=`X ${Math.round(player.position.x)} · Z ${Math.round(player.position.z)}<br>${here?here.biome.toUpperCase()+' · ':''}ISLAND ${String((Math.abs(ix*31+iz*17)%999)+1).padStart(3,'0')}`;}else{camera.position.set(0,36,72);camera.lookAt(0,5,0);}if(!started)updateWorldWeather(dt);renderer.render(scene,camera);}
 ensureWorld();requestAnimationFrame(animate);
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,maxPixelRatio));renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,180));
 addEventListener('keydown',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){keys.add(map[e.key]);e.preventDefault();}if(e.code==='Space'){jump();e.preventDefault();}if(e.key==='Shift')keys.add('shift');if(e.code==='KeyE')interact();if(e.code==='KeyQ')climb();});addEventListener('keyup',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys.delete(map[e.key]);if(e.key==='Shift')keys.delete('shift');});
