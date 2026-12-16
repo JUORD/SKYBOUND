@@ -408,7 +408,7 @@ function tryClimb(){
 }
 function move(dt){
  const forward=new THREE.Vector3(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw)),right=new THREE.Vector3(Math.cos(cameraYaw),0,-Math.sin(cameraYaw));const wish=new THREE.Vector3();
- if(keys.has('up'))wish.add(forward);if(keys.has('down'))wish.sub(forward);if(keys.has('right'))wish.add(right);if(keys.has('left'))wish.sub(right);wish.x+=joyX;wish.z+=joyY;
+ if(keys.has('up'))wish.add(forward);if(keys.has('down'))wish.sub(forward);if(keys.has('right'))wish.add(right);if(keys.has('left'))wish.sub(right);wish.addScaledVector(right,joyX);wish.addScaledVector(forward,-joyY);
  const moving=wish.lengthSq()>.001;const sprint=keys.has('shift')&&moving&&stamina>1;const speed=sprint?21:13;
  if(moving){wish.normalize();velocity.x=THREE.MathUtils.damp(velocity.x,wish.x*speed, sprint?11:8,dt);velocity.z=THREE.MathUtils.damp(velocity.z,wish.z*speed,sprint?11:8,dt);player.rotation.y=Math.atan2(wish.x,wish.z);}else{velocity.x=THREE.MathUtils.damp(velocity.x,0,7,dt);velocity.z=THREE.MathUtils.damp(velocity.z,0,7,dt);}
  stamina=THREE.MathUtils.clamp(stamina+(sprint?-31:19)*dt,0,100);staminaFill.style.width=stamina+'%';moveStatus.textContent=climbFlash>0?'تسلّق!':sprint?'جري':grounded?'استكشاف':'في الهواء';climbFlash=Math.max(0,climbFlash-dt);
