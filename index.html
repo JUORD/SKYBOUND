@@ -25,18 +25,18 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const mount=document.querySelector('#world');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ccce8);scene.fog=new THREE.FogExp2(0x9bd5eb,0.00165);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,1400);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdff6ff,0x536c68,2.0));const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(-90,150,70);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+const lowPowerMode=matchMedia('(max-width: 900px)').matches||(navigator.deviceMemory&&navigator.deviceMemory<=4);const maxPixelRatio=lowPowerMode?1.1:1.5;const renderer=new THREE.WebGLRenderer({antialias:!lowPowerMode,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,maxPixelRatio));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=!lowPowerMode;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff6ff,0x536c68,2.0));const sun=new THREE.DirectionalLight(0xfff0d2,2.4);sun.position.set(-90,150,70);sun.castShadow=!lowPowerMode;sun.shadow.mapSize.set(lowPowerMode?512:1024,lowPowerMode?512:1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
 // Dynamic sky, day/night cycle and lightweight weather simulation.
 const hemi=scene.children.find(o=>o.isHemisphereLight);
 const moon=new THREE.Mesh(new THREE.SphereGeometry(8,16,12),new THREE.MeshBasicMaterial({color:0xe2efff,transparent:true,opacity:0.0}));
 scene.add(moon);
 const starPositions=[];
-for(let i=0;i<520;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=470;const q=Math.sqrt(1-u*u);starPositions.push(r*q*Math.cos(a),r*u,r*q*Math.sin(a));}
+for(let i=0;i<(lowPowerMode?240:520);i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=470;const q=Math.sqrt(1-u*u);starPositions.push(r*q*Math.cos(a),r*u,r*q*Math.sin(a));}
 const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
 const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xddeeff,size:1.35,transparent:true,opacity:0,depthWrite:false}));
 scene.add(stars);
-const rainCount=260,rainPositions=new Float32Array(rainCount*3);
+const rainCount=lowPowerMode?110:260,rainPositions=new Float32Array(rainCount*3);
 for(let i=0;i<rainCount;i++){rainPositions[i*3]=(Math.random()-.5)*130;rainPositions[i*3+1]=Math.random()*85;rainPositions[i*3+2]=(Math.random()-.5)*130;}
 const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
 const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb9e7ff,size:.24,transparent:true,opacity:0,depthWrite:false}));
@@ -93,7 +93,7 @@ function updateWorldWeather(dt){
 const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
 const grassMats=[mat(0x6fba76),mat(0x7ec77d),mat(0x5da96e),mat(0x8bc879)];const rockMats=[mat(0x687e83),mat(0x526b75),mat(0x829394)];const trunkMat=mat(0x76543c),leafMats=[mat(0x347e62),mat(0x438e67),mat(0x5b9d70)];const cloudMat=new THREE.MeshStandardMaterial({color:0xf1fbff,roughness:1,transparent:true,opacity:.76});
 const islandGroup=new THREE.Group();scene.add(islandGroup);const cloudGroup=new THREE.Group();scene.add(cloudGroup);
-const tile=112,visibleRadius=2,islands=new Map();let worldSeed=78431;
+const tile=112,visibleRadius=lowPowerMode?1:2,islands=new Map();let worldSeed=78431;
 function hash(x,z,s=0){let n=Math.imul(x^worldSeed,374761393)+Math.imul(z+s,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
 function rngFor(x,z){let seed=(Math.floor(hash(x,z)*1e9)>>>0)||1;return()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967295;};}
 function makeIsland(ix,iz){
@@ -277,6 +277,7 @@ function updateWildlife(dt){
  for(const island of islands.values()){
   const dx=player.position.x-island.cx,dz=player.position.z-island.cz;
   const playerDist=Math.hypot(dx,dz);
+  if(playerDist>tile*1.15)continue;
   for(const animal of island.faunaData.fauna){
    const obj=animal.object,px=island.cx+obj.position.x,pz=island.cz+obj.position.z;
    const toPlayerX=px-player.position.x,toPlayerZ=pz-player.position.z;
@@ -325,7 +326,7 @@ function updateWildlife(dt){
  else wildlifeStatus.textContent='الحياة البرية: الطيور تحلّق';
 }
 // Soft cloud banks beneath and around the islands.
-for(let i=0;i<34;i++){const cloud=new THREE.Group(),rand=rngFor(i,991);for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(9+rand()*12,10,8),cloudMat);puff.position.set((rand()-.5)*22,(rand()-.5)*5,(rand()-.5)*18);puff.scale.y=.42;puff.receiveShadow=true;cloud.add(puff);}cloud.position.set((rand()-.5)*900,-28+rand()*22,(rand()-.5)*900);cloudGroup.add(cloud);}
+for(let i=0;i<(lowPowerMode?14:34);i++){const cloud=new THREE.Group(),rand=rngFor(i,991);for(let j=0;j<(lowPowerMode?3:5);j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(9+rand()*12,lowPowerMode?8:10,lowPowerMode?6:8),cloudMat);puff.position.set((rand()-.5)*22,(rand()-.5)*5,(rand()-.5)*18);puff.scale.y=.42;puff.receiveShadow=true;cloud.add(puff);}cloud.position.set((rand()-.5)*900,-28+rand()*22,(rand()-.5)*900);cloudGroup.add(cloud);}
 // Exploration inventory and contextual interaction system.
 const inventory={wood:0,stone:0,crystal:0,treasure:0,secrets:0};
 const survival={health:100,hunger:100,thirst:100,clock:0,dead:false};
@@ -408,7 +409,7 @@ function climb(){if(!grounded)tryClimb();}
 function updateCamera(dt){const target=new THREE.Vector3(player.position.x,player.position.y+2.4,player.position.z);const distance=cameraDistance;const horiz=Math.cos(cameraPitch)*distance;const desired=new THREE.Vector3(target.x+Math.sin(cameraYaw)*horiz,target.y+Math.sin(cameraPitch)*distance+5,target.z+Math.cos(cameraYaw)*horiz);camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target);}
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started){move(dt);updateSurvival(dt);ensureWorld();updateWorldWeather(dt);updateWildlife(dt);updateCamera(dt);const target=nearestResource();document.querySelector('#interact').textContent=target?({tree:'قطع',rock:'تعدين',chest:'فتح',secret:'اكتشاف',berry:'جمع توت',spring:'شرب ماء'}[target.item.type]):'تفاعل E';if(performance.now()>toastUntil)toastEl.classList.remove('show');const ix=Math.round(player.position.x/tile),iz=Math.round(player.position.z/tile);const here=islands.get(`${ix},${iz}`);readout.innerHTML=`X ${Math.round(player.position.x)} · Z ${Math.round(player.position.z)}<br>${here?here.biome.toUpperCase()+' · ':''}ISLAND ${String((Math.abs(ix*31+iz*17)%999)+1).padStart(3,'0')}`;}else{camera.position.set(0,36,72);camera.lookAt(0,5,0);}if(!started)updateWorldWeather(dt);renderer.render(scene,camera);}
 ensureWorld();requestAnimationFrame(animate);
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,180));
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,maxPixelRatio));renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,180));
 addEventListener('keydown',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){keys.add(map[e.key]);e.preventDefault();}if(e.code==='Space'){jump();e.preventDefault();}if(e.key==='Shift')keys.add('shift');if(e.code==='KeyE')interact();if(e.code==='KeyQ')climb();});addEventListener('keyup',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys.delete(map[e.key]);if(e.key==='Shift')keys.delete('shift');});
 document.querySelectorAll('.key').forEach(btn=>{const d=btn.dataset.d;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(d);btn.setPointerCapture(e.pointerId);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,e=>{e.preventDefault();keys.delete(d);});});const jumpBtn=document.querySelector('#jump');jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();jump();});const climbBtn=document.querySelector('#climb');climbBtn.addEventListener('pointerdown',e=>{e.preventDefault();climb();});document.querySelector('#interact').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 let drag=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};renderer.domElement.setPointerCapture(e.pointerId);});renderer.domElement.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.003,-.08,.72);drag.x=e.clientX;drag.y=e.clientY;});for(const ev of ['pointerup','pointercancel','lostpointercapture'])renderer.domElement.addEventListener(ev,()=>drag=null);renderer.domElement.addEventListener('wheel',e=>{cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.018,10,32);},{passive:true});let pinchStart=0;renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length===2)pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStart){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=THREE.MathUtils.clamp(cameraDistance+(pinchStart-d)*.035,10,32);pinchStart=d;}},{passive:true});
