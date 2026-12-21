@@ -11,7 +11,7 @@
 <section id="setup" class="card">
 <div class="field"><label for="count">عدد اللاعبين</label><input id="count" type="number" min="3" max="20" value="6"></div>
 <div class="field"><label for="outsiders">عدد الأشخاص برا السالفة</label><input id="outsiders" type="number" min="1" max="18" value="1"></div>
-<div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option><option value="cars">سيارات</option><option value="football">لاعبو كرة القدم</option><option value="movies">أفلام</option><option value="objects">جمادات وأشياء</option></select></div>
+<div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option><option value="cars">سيارات</option><option value="football">لاعبو كرة القدم</option><option value="movies">أفلام</option><option value="objects">جمادات وأشياء</option><option value="countries">دول ومدن</option><option value="games">ألعاب إلكترونية</option><option value="cartoons">شخصيات كرتونية</option><option value="jobs">مهن ووظائف</option><option value="home">أدوات منزلية</option><option value="celebrities">مشاهير</option><option value="places">أماكن</option><option value="sweets">حلويات ومشروبات</option></select></div>
 <p class="muted">يجب أن يبقى لاعب واحد على الأقل يعرف الكلمة. مرّر الهاتف بين اللاعبين ولا تسمح لغير صاحب الدور برؤية الشاشة.</p>
 <button id="start">ابدأ توزيع الأدوار</button>
 <a class="link secondary" href="./index.html">العودة إلى عالم SKYBOUND</a>
@@ -44,7 +44,15 @@ animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أر
 cars:["تويوتا كورولا","مرسيدس","بي إم دبليو","لامبورغيني","فيراري","نيسان GTR","تسلا","جيب رانجلر","فورد موستانغ","هيونداي إلنترا","كيا سبورتاج","بورش 911"],
 football:["ليونيل ميسي","كريستيانو رونالدو","محمد صلاح","كيليان مبابي","نيمار","إيرلينغ هالاند","رياض محرز","لوكا مودريتش","زين الدين زيدان","رونالدينيو","كريم بنزيما","أشرف حكيمي"],
 movies:["تايتانيك","أفاتار","الأسد الملك","سبايدرمان","هاري بوتر","فروزن","جوراسيك بارك","فاست آند فيوريس","إنترستيلار","قراصنة الكاريبي","Toy Story","The Dark Knight"],
-objects:["مخدة","كرسي","طاولة","مفتاح","مصباح","مرآة","ساعة","حقيبة","مروحة","ثلاجة","مقص","مظلة","بطانية","كتاب","كوب","هاتف"]
+objects:["مخدة","كرسي","طاولة","مفتاح","مصباح","مرآة","ساعة","حقيبة","مروحة","ثلاجة","مقص","مظلة","بطانية","كتاب","كوب","هاتف"],
+countries:["ليبيا","مصر","تونس","الجزائر","المغرب","السعودية","تركيا","اليابان","إيطاليا","فرنسا","طرابلس","بنغازي","القاهرة","إسطنبول","باريس","طوكيو"],
+games:["ماينكرافت","ببجي","فورتنايت","روبلوكس","فيفا","كول أوف ديوتي","GTA","ماينكرافت Dungeons","Among Us","فري فاير","Rocket League","سباق ماريو"],
+cartoons:["سبونج بوب","توم وجيري","ميكي ماوس","بطوط","بن تن","غัมبول","دورا","سكوبي دو","كونان","آش كيتشام","شريك","السنافر"],
+jobs:["طبيب","مهندس","معلم","طيار","شرطي","خباز","نجار","ميكانيكي","ممرض","مصور","مزارع","حلاق","طباخ","إطفائي"],
+home:["مكنسة","غسالة","فرن","قدر","مقلاة","ملعقة","شوكة","سكين مطبخ","مكنسة كهربائية","مكواة","وسادة","ستارة","سجادة","دلو"],
+celebrities:["عادل إمام","محمد رمضان","توم كروز","ليوناردو دي كابريو","ويل سميث","ذا روك","جوني ديب","شاكيرا","أم كلثوم","عمرو دياب","أحمد حلمي","جاكي شان"],
+places:["مدرسة","مستشفى","ملعب","مطار","محطة قطار","مكتبة","مطعم","سوق","حديقة","شاطئ","مسجد","سينما","متحف","فندق","مخبز"],
+sweets:["كنافة","بسبوسة","غريبة","معمول","بقلاوة","دونات","تشيز كيك","شوكولاتة","مهلبية","آيس كريم","عصير برتقال","ليمونادة","شاي","قهوة","سموذي","ميلك شيك"]
 };
 const $=id=>document.getElementById(id);let players=[],outsiders=[],word="",turn=0,roundTurn=0,category="animals";
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
