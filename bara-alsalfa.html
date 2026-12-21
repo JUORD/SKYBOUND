@@ -5,9 +5,21 @@
 <title>برا السالفة | SKYBOUND</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1326;--panel:#172541;--line:#344967;--gold:#f2c879;--muted:#a9bad2;--cyan:#8ed8ee}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#28466a 0,#101a31 48%,#080e1c 100%);font-family:system-ui,"Segoe UI",sans-serif;color:#f5f7fb;padding:16px;display:grid;place-items:center}.app{width:min(560px,100%)}header{text-align:center;margin:8px 0 22px}header small{color:var(--cyan);letter-spacing:2px;font-weight:800}h1{font-size:clamp(36px,10vw,54px);margin:6px 0}header p,.muted{color:var(--muted);line-height:1.8}.card{background:linear-gradient(145deg,#1b2b49,#111d34);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 55px #0005;margin:12px 0}.field{display:grid;gap:7px;margin:14px 0}label{font-size:13px;color:#c8d7e9;font-weight:700}input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #405675;background:#0d1930;color:white;font:inherit}button,.link{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(135deg,#f4d18d,#d9a957);color:#202b3d;font:inherit;font-weight:900;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;margin-top:10px}button.secondary,.link.secondary{background:#263d5c;color:#e8f5ff;border:1px solid #476383}button:disabled{opacity:.4}.hidden{display:none!important}.pill{display:inline-block;border:1px solid #476383;border-radius:30px;padding:5px 10px;color:#bcecff;font-size:12px}.secret{min-height:145px;display:grid;place-items:center;text-align:center;border:1px dashed #6683a8;border-radius:16px;background:#0c1830;padding:20px;margin:16px 0}.secret strong{font-size:27px}.player-list{display:grid;gap:8px;margin:12px 0}.player{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#0e1a30;border:1px solid #2c4160}.good{color:#8ee0b1}.bad{color:#ff9b9b}.vote-option{display:flex;align-items:center;gap:10px;background:#0d1a30;padding:12px;border:1px solid #344967;border-radius:11px;margin:8px 0}.vote-option input{width:20px;height:20px}.muted{font-size:13px}footer{text-align:center;color:#8296b1;font-size:11px;margin:18px}@media(max-width:420px){body{padding:12px}.card{padding:16px}}
+
+/* LAMMA visual identity */
+:root{--brand-ink:#101522;--brand-panel:#1a2233;--brand-line:#344158;--brand-accent:#e6b86c;--brand-cool:#8fc6c5}
+body{background:radial-gradient(ellipse at 50% -12%,#34465a 0%,#171e2c 46%,#0b1019 100%)!important;color:#f4f1e9!important}
+.card,.game{background:linear-gradient(145deg,#222d40,#171f2e)!important;border-color:#3a485c!important;box-shadow:0 18px 50px #0005}
+button:not(.secondary),.link:not(.secondary){background:linear-gradient(135deg,#f0cc8b,#d6a85e)!important;color:#242a34!important}
+button.secondary,.link.secondary{background:#29384b!important;color:#e9f0f2!important;border-color:#4b6178!important}
+header small,.number,.counter,.pill{color:var(--brand-cool)!important}
+.brand-lockup{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 14px;color:#f5eee1;font-weight:900;letter-spacing:.4px}
+.brand-lockup img{width:38px;height:38px;filter:drop-shadow(0 4px 10px #0005)}
+.brand-lockup span{font-size:19px}.brand-lockup em{font-style:normal;color:#a9b6c5;font-size:11px;font-weight:600}
+a{-webkit-tap-highlight-color:transparent}
 </style></head>
-<body><main class="app">
-<header><small>SKYBOUND · PARTY MODE</small><h1>برا السالفة</h1><p>لعبة جماعية على هاتف واحد</p></header>
+<body><main class="app"><div class="brand-lockup"><img src="./assets/lamma-mark.svg" alt=""><span>لَمّة</span><em>ألعاب تجمعكم</em></div>
+<header><small>LAMMA · PARTY MODE</small><h1>برا السالفة</h1><p>لعبة جماعية على هاتف واحد</p></header>
 <section id="setup" class="card">
 <div class="field"><label for="count">عدد اللاعبين</label><input id="count" type="number" min="3" max="20" value="6"></div>
 <div class="field"><label for="category">الفئة</label><select id="category"><option value="words">الكلمات</option><option value="food">الأكل</option><option value="cars">السيارات</option><option value="football">كرة القدم</option><option value="animals">الحيوانات</option><option value="movies">الأفلام</option><option value="objects">الجمادات والأشياء</option><option value="countries">الدول والمدن</option><option value="games">الألعاب الإلكترونية</option><option value="cartoons">الشخصيات الكرتونية</option><option value="jobs">المهن والوظائف</option><option value="home">الأدوات المنزلية</option><option value="celebrities">المشاهير</option><option value="places">الأماكن</option><option value="sweets">الحلويات والمشروبات</option></select></div>
