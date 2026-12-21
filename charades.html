@@ -141,7 +141,9 @@ known:'<svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>
 };
 function drawCategories(){const root=$("categoryGrid");root.innerHTML="";categoryOptions.forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.className="category-choice"+(currentCategory===key?" active":"");const icon=categoryIcons[key]||categoryIcons.known;const title=document.createElement("span");title.textContent=label;b.innerHTML=icon;b.append(title);b.onclick=()=>{currentCategory=key;drawCategories()};root.append(b)})}
 function drawPlayers(){const old=[...$("players").querySelectorAll("input")].map(x=>x.value);const root=$("players");root.innerHTML="";for(let i=0;i<playerCount;i++){const wrap=document.createElement("div");wrap.className="player-input";const num=document.createElement("i");num.textContent=String(i+1).padStart(2,"0");const input=document.createElement("input");input.type="text";input.maxLength=22;input.autocomplete="off";input.placeholder="اسم اللاعب "+(i+1);input.value=old[i]||"";input.dataset.playerIndex=String(i);input.setAttribute("aria-label","اسم اللاعب "+(i+1));wrap.append(num,input);root.append(wrap)}$("countValue").textContent=String(playerCount)}
-$("chooseCategory").onclick=()=>{drawPlayers();show("playerSetup")};\n$("backCategory").onclick=()=>show("setup");\n$("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
+$("chooseCategory").onclick=()=>{drawPlayers();show("playerSetup")};
+$("backCategory").onclick=()=>show("setup");
+$("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
 $("plusPlayers").onclick=()=>{if(playerCount<20){playerCount++;drawPlayers()}};
 drawCategories();
 function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
