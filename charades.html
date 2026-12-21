@@ -56,8 +56,8 @@ button.secondary,.link.secondary,.ghost{background:linear-gradient(180deg,#fbe8c
 button:active,.link:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #ad834b!important}
 h1,h2,h3,.brand,.brand-lockup{color:var(--berry)!important}
 header p,.muted,.hint{color:#765f40!important}
-.category-choice{background:linear-gradient(180deg,#fff0d2,#e7c991)!important;color:var(--berry)!important;border:1px solid #cfa865!important;box-shadow:0 5px 0 #b58b50!important}
-.category-choice.active{background:linear-gradient(180deg,#9b4a64,#8B3A54)!important;color:#fff8ee!important;box-shadow:0 5px 0 #64263e!important}
+.category-choice{background:linear-gradient(180deg,#6d5860,#493b43)!important;color:#fff4e4!important;border:1px solid #8B3A54!important;box-shadow:0 5px 0 #30252b!important}
+.category-choice.active{background:linear-gradient(180deg,#a64b68,#8B3A54)!important;color:#fff8ee!important;box-shadow:0 5px 0 #64263e!important}
 .game{min-height:190px!important;padding:25px 22px!important;background:linear-gradient(155deg,#9b4a64,#8B3A54)!important;color:#fff8ee!important;border:2px solid #cfa865!important;border-radius:28px!important;box-shadow:0 8px 0 #64263e,0 15px 26px #64263e30!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:8px!important}
 .game h2,.game p,.game .number,.game .arrow{color:#fff8ee!important;margin:0!important}.game p{display:none!important}.game .cat-icon{width:46px!important;height:46px!important;color:#fff0d2!important}
 .score-fab{position:fixed!important;top:12px!important;left:12px!important;z-index:1000!important;width:auto!important;min-width:58px!important;padding:10px 14px!important;margin:0!important;border-radius:16px!important;font-size:13px!important}
@@ -73,12 +73,15 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
 <div class="brand"><img src="./assets/lamma-mark.svg" alt=""><div><b>لَمّة</b><span>ألعاب تجمعكم</span></div></div>
 <header><small>LAMMA · GAME 03</small><h1>التمثيل الصامت</h1></header>
 <section id="setup" class="card">
-<div class="eyebrow">إعداد الجولة</div>
+<div class="eyebrow">اختر الفئة</div>
+<div class="field"><div id="categoryGrid" class="category-grid"></div></div>
+<div class="actions"><button class="primary" id="chooseCategory">متابعة</button></div>
+</section>
+<section id="playerSetup" class="card hidden">
+<div class="eyebrow">اللاعبون</div>
 <div class="field"><label>عدد اللاعبين</label><div class="stepper"><button type="button" class="secondary" id="minusPlayers">−</button><strong id="countValue">5</strong><button type="button" class="secondary" id="plusPlayers">+</button></div></div>
 <div class="field"><label>أسماء اللاعبين</label><div id="players" class="players"></div></div>
-<div class="field"><label>اختر الفئة</label><div id="categoryGrid" class="category-grid"></div></div>
-
-<div class="actions"><button class="primary" id="start">ابدأ اللعب</button></div>
+<div class="actions"><button class="primary" id="start">ابدأ اللعب</button><button class="ghost" id="backCategory">رجوع للفئات</button></div>
 </section>
 <section id="turn" class="card hidden">
 <div class="turn-head"><span class="pill" id="turnCounter">الدور 1</span><span class="pill" id="categoryLabel">الفئة</span></div>
@@ -138,10 +141,10 @@ known:'<svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>
 };
 function drawCategories(){const root=$("categoryGrid");root.innerHTML="";categoryOptions.forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.className="category-choice"+(currentCategory===key?" active":"");const icon=categoryIcons[key]||categoryIcons.known;const title=document.createElement("span");title.textContent=label;b.innerHTML=icon;b.append(title);b.onclick=()=>{currentCategory=key;drawCategories()};root.append(b)})}
 function drawPlayers(){const old=[...$("players").querySelectorAll("input")].map(x=>x.value);const root=$("players");root.innerHTML="";for(let i=0;i<playerCount;i++){const wrap=document.createElement("div");wrap.className="player-input";const num=document.createElement("i");num.textContent=String(i+1).padStart(2,"0");const input=document.createElement("input");input.type="text";input.maxLength=22;input.autocomplete="off";input.placeholder="اسم اللاعب "+(i+1);input.value=old[i]||"";input.dataset.playerIndex=String(i);input.setAttribute("aria-label","اسم اللاعب "+(i+1));wrap.append(num,input);root.append(wrap)}$("countValue").textContent=String(playerCount)}
-$("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
+$("chooseCategory").onclick=()=>{drawPlayers();show("playerSetup")};\n$("backCategory").onclick=()=>show("setup");\n$("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
 $("plusPlayers").onclick=()=>{if(playerCount<20){playerCount++;drawPlayers()}};
-drawCategories();drawPlayers();
-function show(id){["setup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+drawCategories();
+function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function start(){roster=Array.from({length:playerCount},(_,i)=>{const field=$("players").querySelector('input[data-player-index="'+i+'"]');return {id:i,name:(field?.value||"").trim()||"اللاعب "+(i+1)}});order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
 function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name;$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
