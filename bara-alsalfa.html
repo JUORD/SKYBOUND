@@ -86,7 +86,7 @@ function begin(){
 }
 function renderReveal(){
  $("progress").textContent="كشف الدور "+(turn+1)+" من "+players.length;
- $("turnTitle").textContent="مرّر الهاتف إلى "+players[turn].name;
+ $("turnTitle").textContent="أعطوا الجوال لـ "+players[turn].name;
  $("secret").innerHTML="<strong>الدور مخفي</strong>";$("show").classList.remove("hidden");$("next").classList.add("hidden");
 }
 $("start").onclick=begin;
