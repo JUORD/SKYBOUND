@@ -11,7 +11,7 @@
 <section id="setup" class="card">
 <div class="field"><label for="count">عدد اللاعبين</label><input id="count" type="number" min="3" max="20" value="6"></div>
 <div class="field"><label for="outsiders">عدد الأشخاص برا السالفة</label><input id="outsiders" type="number" min="1" max="18" value="1"></div>
-<div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option></select></div>
+<div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option><option value="cars">سيارات</option><option value="football">لاعبو كرة القدم</option><option value="movies">أفلام</option><option value="objects">جمادات وأشياء</option></select></div>
 <p class="muted">يجب أن يبقى لاعب واحد على الأقل يعرف الكلمة. مرّر الهاتف بين اللاعبين ولا تسمح لغير صاحب الدور برؤية الشاشة.</p>
 <button id="start">ابدأ توزيع الأدوار</button>
 <a class="link secondary" href="./index.html">العودة إلى عالم SKYBOUND</a>
@@ -40,7 +40,11 @@
 <script>
 const words={
 food:["بيتزا","كسكسي","مكرونة","شاورما","بطيخ","بطاطا","عسل","آيس كريم","فطيرة","تمر","سمك","برغر"],
-animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أرنب","صقر","سلحفاة","حصان","قرد","ذئب"]
+animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أرنب","صقر","سلحفاة","حصان","قرد","ذئب"],
+cars:["تويوتا كورولا","مرسيدس","بي إم دبليو","لامبورغيني","فيراري","نيسان GTR","تسلا","جيب رانجلر","فورد موستانغ","هيونداي إلنترا","كيا سبورتاج","بورش 911"],
+football:["ليونيل ميسي","كريستيانو رونالدو","محمد صلاح","كيليان مبابي","نيمار","إيرلينغ هالاند","رياض محرز","لوكا مودريتش","زين الدين زيدان","رونالدينيو","كريم بنزيما","أشرف حكيمي"],
+movies:["تايتانيك","أفاتار","الأسد الملك","سبايدرمان","هاري بوتر","فروزن","جوراسيك بارك","فاست آند فيوريس","إنترستيلار","قراصنة الكاريبي","Toy Story","The Dark Knight"],
+objects:["مخدة","كرسي","طاولة","مفتاح","مصباح","مرآة","ساعة","حقيبة","مروحة","ثلاجة","مقص","مظلة","بطانية","كتاب","كوب","هاتف"]
 };
 const $=id=>document.getElementById(id);let players=[],outsiders=[],word="",turn=0,roundTurn=0,category="animals";
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
