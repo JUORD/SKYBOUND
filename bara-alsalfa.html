@@ -12,7 +12,6 @@
 <div class="field"><label for="count">عدد اللاعبين</label><input id="count" type="number" min="3" max="20" value="6"></div>
 <div class="field"><label for="outsiders">عدد الأشخاص برا السالفة</label><input id="outsiders" type="number" min="1" max="18" value="1"></div>
 <div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option></select></div>
-<div class="field"><label for="names">أسماء اللاعبين (اختياري، اسم في كل سطر)</label><textarea id="names" rows="4" placeholder="قيس&#10;أحمد&#10;محمد"></textarea></div>
 <p class="muted">يجب أن يبقى لاعب واحد على الأقل يعرف الكلمة. مرّر الهاتف بين اللاعبين ولا تسمح لغير صاحب الدور برؤية الشاشة.</p>
 <button id="start">ابدأ توزيع الأدوار</button>
 <a class="link secondary" href="./index.html">العودة إلى عالم SKYBOUND</a>
@@ -23,8 +22,8 @@
 <button id="show">اكشف دوري</button><button id="next" class="secondary hidden">إخفاء والانتقال للاعب التالي</button>
 </section>
 <section id="discussion" class="card hidden">
-<div class="pill">انتهى توزيع الأدوار</div><h2>وقت النقاش!</h2><p class="muted">يتحدث اللاعبون واحداً تلو الآخر. حاولوا معرفة من لا يعرف الكلمة دون كشفها مباشرة.</p>
-<div class="result"><b>تذكير:</b> يوجد <span id="outsiderCount"></span> أشخاص برا السالفة في هذه الجولة.</div>
+<div class="pill">انتهى توزيع الأدوار</div><h2>وقت النقاش!</h2><p class="muted">يشارك الجميع في النقاش: كل شخص يطرح سؤالاً على لاعب آخر، ثم يجيب كل لاعب عندما يأتي دوره. لا تكشفوا الكلمة مباشرة.</p>
+<div class="result"><b>تذكير:</b> يوجد <span id="outsiderCount"></span> أشخاص برا السالفة في هذه الجولة.<br>ترتيب المشاركة عشوائي، ولكل شخص دور في السؤال والإجابة.</div><div id="discussionOrder" class="player-list"></div>
 <button id="toVote">ابدأ التصويت</button>
 <button id="restart" class="secondary">جولة جديدة بنفس الإعدادات</button>
 </section>
@@ -43,15 +42,14 @@ function showSection(id){["setup","reveal","discussion","voting","results"].forE
 function begin(){
  const n=Math.max(3,Math.min(20,Number($("count").value)||6)),o=Math.max(1,Math.min(n-1,Number($("outsiders").value)||1));
  $("count").value=n;$("outsiders").value=o;category=$("category").value;
- const typed=$("names").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
- players=Array.from({length:n},(_,i)=>({name:(typed[i]||("لاعب "+(i+1))).slice(0,24),outsider:false}));
+ players=shuffle(Array.from({length:n},(_,i)=>({name:"الشخص "+["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون"][i],outsider:false})));
  const chosen=shuffle([...players]);outsiders=chosen.slice(0,o);outsiders.forEach(p=>p.outsider=true);
  const pool=words[category]||words.animals;word=pool[Math.floor(Math.random()*pool.length)];
  turn=0;votes=[];voted.clear();showSection("reveal");renderTurn();
 }
 function renderTurn(){$("progress").textContent="اللاعب "+(turn+1)+" من "+players.length;$("turnTitle").textContent="مرّر الهاتف إلى "+players[turn].name;$("secret").innerHTML='<div><p class="muted">لا تجعل أحداً يرى الشاشة</p><strong>دورك مخفي</strong></div>';$("show").classList.remove("hidden");$("next").classList.add("hidden");}
 $("start").onclick=begin;$("show").onclick=()=>{$("secret").innerHTML=players[turn].outsider?'<div><p class="muted">دورك هو</p><strong class="bad">أنت برا السالفة!</strong><p class="muted">حاول معرفة الكلمة من النقاش دون أن تنكشف.</p></div>':'<div><p class="muted">الكلمة السرية هي</p><strong class="good">'+word+'</strong><p class="muted">لا تكشف الكلمة مباشرة.</p></div>';$("show").classList.add("hidden");$("next").classList.remove("hidden");};
-$("next").onclick=()=>{turn++;if(turn<players.length)renderTurn();else{showSection("discussion");$("outsiderCount").textContent=outsiders.length;}};
+$("next").onclick=()=>{turn++;if(turn<players.length)renderTurn();else{showSection("discussion");$("outsiderCount").textContent=outsiders.length;const order=$("discussionOrder");order.innerHTML="";players.forEach(p=>{const item=document.createElement("div");item.className="player";item.textContent="دور السؤال والإجابة: "+p.name;order.append(item);});}};
 $("toVote").onclick=()=>{showSection("voting");renderVotes();};
 function renderVotes(){$("voteList").innerHTML="";players.forEach((p,i)=>{const row=document.createElement("div");row.className="vote";const label=document.createElement("span");label.textContent=p.name;const b=document.createElement("button");b.textContent=voted.has(i)?"تم التصويت":"صوّت";b.disabled=voted.has(i);b.className="secondary";b.onclick=()=>{votes.push(i);voted.add(i);$("voteProgress").textContent=votes.length;$("finishVote").disabled=votes.length===0;renderVotes();};row.append(label,b);$("voteList").append(row);});}
 $("finishVote").onclick=()=>{showSection("results");const counts=players.map((p,i)=>votes.filter(v=>v===i).length);const max=Math.max(...counts);const top=counts.map((v,i)=>v===max?i:-1).filter(i=>i>=0);const caught=outsiders.every(p=>top.includes(players.indexOf(p)));$("winner").textContent=caught?"نجحتم في كشف جميع الأشخاص برا السالفة!":"لم يتمكن اللاعبون من كشف جميع المتسللين.";const list=$("resultList");list.innerHTML="";players.forEach(p=>{const el=document.createElement("div");el.className="player";const a=document.createElement("span");a.textContent=p.name;const b=document.createElement("b");b.textContent=p.outsider?"برا السالفة":"يعرف الكلمة";b.className=p.outsider?"bad":"good";el.append(a,b);list.append(el);});};
