@@ -15,7 +15,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -28,7 +27,7 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
       - name: Generate launcher and splash assets
-        run: npx capacitor-assets generate --android
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#111a28' --iconBackgroundColorDark '#111a28' --splashBackgroundColor '#111a28' --splashBackgroundColorDark '#111a28'
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
