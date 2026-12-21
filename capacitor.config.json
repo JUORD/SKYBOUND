@@ -1,0 +1,8 @@
+{
+  "appId": "ly.juord.lamma",
+  "appName": "Lamma",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
