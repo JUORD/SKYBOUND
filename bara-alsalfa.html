@@ -11,7 +11,7 @@
 <section id="setup" class="card">
 <div class="field"><label for="count">عدد اللاعبين</label><input id="count" type="number" min="3" max="20" value="6"></div>
 <div class="field"><label for="outsiders">عدد الأشخاص برا السالفة</label><input id="outsiders" type="number" min="1" max="18" value="1"></div>
-<div class="field"><label for="category">فئة الكلمات</label><select id="category"><option value="mixed">متنوعة</option><option value="food">أطعمة</option><option value="animals">حيوانات</option><option value="places">أماكن</option><option value="things">أشياء</option><option value="sports">رياضة</option><option value="games">ألعاب</option></select></div>
+<div class="field"><label for="category">كلمات</label><select id="category"><option value="animals">حيوانات</option><option value="food">أكلات</option></select></div>
 <div class="field"><label for="names">أسماء اللاعبين (اختياري، اسم في كل سطر)</label><textarea id="names" rows="4" placeholder="قيس&#10;أحمد&#10;محمد"></textarea></div>
 <p class="muted">يجب أن يبقى لاعب واحد على الأقل يعرف الكلمة. مرّر الهاتف بين اللاعبين ولا تسمح لغير صاحب الدور برؤية الشاشة.</p>
 <button id="start">ابدأ توزيع الأدوار</button>
@@ -35,13 +35,9 @@
 <script>
 const words={
 food:["بيتزا","كسكسي","مكرونة","شاورما","بطيخ","بطاطا","عسل","آيس كريم","فطيرة","تمر","سمك","برغر"],
-animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أرنب","صقر","سلحفاة","حصان","قرد","ذئب"],
-places:["مدرسة","مطار","شاطئ","مستشفى","مكتبة","ملعب","سوق","متحف","مزرعة","سينما","حديقة","مخبز"],
-things:["هاتف","مفتاح","مظلة","ساعة","حقيبة","مرآة","مصباح","كرسي","كاميرا","حذاء","وسادة","نظارة"],
-sports:["كرة القدم","كرة السلة","التنس","السباحة","الملاكمة","الجري","كرة الطائرة","ركوب الخيل","الكاراتيه","التزلج"],
-games:["Minecraft","Roblox","الشطرنج","PUBG","Fortnite","كرة الطاولة","Among Us","لعبة الغميضة","سباق السيارات","البلايستيشن"]
+animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أرنب","صقر","سلحفاة","حصان","قرد","ذئب"]
 };
-const $=id=>document.getElementById(id);let players=[],outsiders=[],word="",turn=0,votes=[],voted=new Set(),category="mixed";
+const $=id=>document.getElementById(id);let players=[],outsiders=[],word="",turn=0,votes=[],voted=new Set(),category="animals";
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function showSection(id){["setup","reveal","discussion","voting","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 function begin(){
@@ -50,7 +46,7 @@ function begin(){
  const typed=$("names").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
  players=Array.from({length:n},(_,i)=>({name:(typed[i]||("لاعب "+(i+1))).slice(0,24),outsider:false}));
  const chosen=shuffle([...players]);outsiders=chosen.slice(0,o);outsiders.forEach(p=>p.outsider=true);
- const pool=category==="mixed"?Object.values(words).flat():words[category];word=pool[Math.floor(Math.random()*pool.length)];
+ const pool=words[category]||words.animals;word=pool[Math.floor(Math.random()*pool.length)];
  turn=0;votes=[];voted.clear();showSection("reveal");renderTurn();
 }
 function renderTurn(){$("progress").textContent="اللاعب "+(turn+1)+" من "+players.length;$("turnTitle").textContent="مرّر الهاتف إلى "+players[turn].name;$("secret").innerHTML='<div><p class="muted">لا تجعل أحداً يرى الشاشة</p><strong>دورك مخفي</strong></div>';$("show").classList.remove("hidden");$("next").classList.add("hidden");}
