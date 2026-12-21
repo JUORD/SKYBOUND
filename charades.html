@@ -96,7 +96,7 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
 <div class="actions"><button class="primary" id="again">جولة جديدة</button><a class="link secondary" href="./party-games.html">العودة إلى قائمة الألعاب</a></div>
 </section>
 <a class="back" href="./party-games.html">العودة إلى ألعاب لَمّة</a>
-<button class="score-fab" id="scoreOpen" type="button">النقاط</button><div class="score-panel" id="scorePanel"><div class="score-box"><h2>النقاط</h2><div id="scoreRows"></div><button id="scoreClose" type="button">إغلاق</button></div></div>
+<button class="score-fab hidden" id="scoreOpen" type="button">النقاط</button><div class="score-panel" id="scorePanel"><div class="score-box"><h2>النقاط</h2><div id="scoreRows"></div><button id="scoreClose" type="button">إغلاق</button></div></div>
 </main>
 <script>
 const data={
@@ -146,7 +146,7 @@ $("backCategory").onclick=()=>show("setup");
 $("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
 $("plusPlayers").onclick=()=>{if(playerCount<20){playerCount++;drawPlayers()}};
 drawCategories();
-function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup")}
 function start(){roster=Array.from({length:playerCount},(_,i)=>{const field=$("players").querySelector('input[data-player-index="'+i+'"]');return {id:i,name:(field?.value||"").trim()||"اللاعب "+(i+1)}});order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
 function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name;$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
