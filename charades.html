@@ -62,16 +62,22 @@ header p,.muted,.hint{color:#765f40!important}
 .game h2,.game p,.game .number,.game .arrow{color:#fff8ee!important;margin:0!important}.game p{display:none!important}.game .cat-icon{width:46px!important;height:46px!important;color:#fff0d2!important}
 .score-fab{position:fixed!important;top:12px!important;left:12px!important;z-index:1000!important;width:auto!important;min-width:58px!important;padding:10px 14px!important;margin:0!important;border-radius:16px!important;font-size:13px!important}
 .score-panel{position:fixed;inset:0;z-index:1001;background:#24131dbb;display:none;align-items:center;justify-content:center;padding:18px}.score-panel.open{display:flex}.score-box{width:min(420px,100%);max-height:80vh;overflow:auto;background:#fff0d2;border:2px solid #cfa865;border-radius:24px;padding:18px;box-shadow:0 12px 0 #64263e}.score-row-ui{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #d9bd8b}.score-actions{display:flex;align-items:center;gap:7px}.score-actions button{width:34px;height:34px;padding:0;margin:0}.score-value{min-width:24px;text-align:center;font-weight:900;color:var(--berry)}
+
+/* Final contrast and control polish */
+:root{color-scheme:light!important}
+header small,.number,.pill,.eyebrow{color:#8B3A54!important}
+input,select,textarea{background:#fff0d2!important;color:#63364a!important;border:2px solid #c49a61!important;border-radius:15px!important}
+.game{min-height:205px!important}
 </style></head>
 <body><main class="app">
 <div class="brand"><img src="./assets/lamma-mark.svg" alt=""><div><b>لَمّة</b><span>ألعاب تجمعكم</span></div></div>
-<header><small>LAMMA · GAME 03</small><h1>التمثيل الصامت</h1><p>كل لاعب يأخذ دوره سراً، يشاهد اسماً أو عنواناً، ثم يمثّله دون كلام.</p></header>
+<header><small>LAMMA · GAME 03</small><h1>التمثيل الصامت</h1></header>
 <section id="setup" class="card">
 <div class="eyebrow">إعداد الجولة</div>
 <div class="field"><label>عدد اللاعبين</label><div class="stepper"><button type="button" class="secondary" id="minusPlayers">−</button><strong id="countValue">5</strong><button type="button" class="secondary" id="plusPlayers">+</button></div></div>
 <div class="field"><label>أسماء اللاعبين</label><div id="players" class="players"></div></div>
 <div class="field"><label>اختر الفئة</label><div id="categoryGrid" class="category-grid"></div></div>
-<p class="muted">سيكون لكل لاعب دور واحد في الجولة. مرّروا الهاتف؛ لا يفتح اللاعب بطاقته إلا عندما يظهر اسمه.</p>
+
 <div class="actions"><button class="primary" id="start">ابدأ اللعب</button></div>
 </section>
 <section id="turn" class="card hidden">
