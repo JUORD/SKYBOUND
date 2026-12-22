@@ -167,3 +167,20 @@ footer{color:#806b50!important;text-align:center;font-size:11px}
  .player-list,.players{gap:8px!important}
 }
 @media(min-width:600px){main.app{min-height:820px;max-height:92vh}}
+
+/* Main game tiles match the supplied gold 3D cards */
+.game{
+  min-height:190px!important;padding:20px 18px!important;margin:14px 0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;text-align:center!important;text-decoration:none!important;
+  color:var(--ink)!important;background:linear-gradient(180deg,#D9B472 0%,#CFA865 100%)!important;
+  border:2px solid rgba(255,255,255,.25)!important;border-radius:27px!important;
+  box-shadow:0 7px 0 #A07C3F,0 14px 24px rgba(123,99,59,.22)!important;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,filter .15s ease;
+}
+.game:hover{filter:brightness(1.03);transform:translateY(-2px);box-shadow:0 9px 0 #A07C3F,0 16px 26px rgba(123,99,59,.25)!important}
+.game:active{transform:translateY(5px)!important;box-shadow:0 1px 0 #A07C3F,0 4px 8px rgba(123,99,59,.2)!important}
+.game .cat-icon{width:48px!important;height:48px!important;color:#5D4622!important;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.game .number{color:#7B633B!important;font-size:11px;font-weight:900;letter-spacing:1px}
+.game h2{margin:0!important;color:#5D4622!important;font-size:23px!important;font-weight:950!important}
+.game .arrow{color:#6E542B!important;font-size:13px;font-weight:900}
