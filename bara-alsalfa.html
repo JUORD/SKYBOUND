@@ -90,7 +90,7 @@ function begin(){
  category=$("category").value;
  if(playerNames.length<3){alert("أضف ثلاثة لاعبين على الأقل");return}
  players=playerNames.map((name,i)=>({id:i,name,outsider:false}));
- const outsiderCount=n===3?1:1+Math.floor(Math.random()*2);
+ const outsiderCount=players.length===3?1:1+Math.floor(Math.random()*2);
  outsiders=shuffle(players).slice(0,outsiderCount);outsiders.forEach(p=>p.outsider=true);
  const pool=category==="words"?["تفاحة","مخدة","طائرة","بحر","مدرسة","قمر","مفتاح","دراجة","ثلج","ساعة","نخلة","مصباح","نهر","حذاء","مرآة","سفينة","قلم","مظلة"]:words[category];
  word=pool[Math.floor(Math.random()*pool.length)];
