@@ -71,19 +71,13 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
 </style>  <link rel="stylesheet" href="./lamma-theme.css?v=3">
 </head>
 <body><main class="app">
-<div class="brand"><img src="./assets/lamma-mark.svg" alt=""><div><b>لَمّة</b><span>ألعاب تجمعكم</span></div></div>
-<header><small>LAMMA · GAME 03</small><h1>التمثيل الصامت</h1></header>
+<a class="screen-back" href="./party-games.html" aria-label="خروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><header class="game-header"><h1>التمثيل الصامت</h1></header>
 <section id="setup" class="card">
 <div class="eyebrow">اختر الفئة</div>
 <div class="field"><div id="categoryGrid" class="category-grid"></div></div>
-<div class="actions"><button class="primary" id="chooseCategory">متابعة</button></div>
+
 </section>
-<section id="playerSetup" class="card hidden">
-<div class="eyebrow">اللاعبون</div>
-<div class="field"><label>عدد اللاعبين</label><div class="stepper"><button type="button" class="secondary" id="minusPlayers">−</button><strong id="countValue">5</strong><button type="button" class="secondary" id="plusPlayers">+</button></div></div>
-<div class="field"><label>أسماء اللاعبين</label><div id="players" class="players"></div></div>
-<div class="actions"><button class="primary" id="start">ابدأ اللعب</button><button class="ghost" id="backCategory">رجوع للفئات</button></div>
-</section>
+<section id="playerSetup" class="hidden"><button id="backCategory" type="button" class="back-category" aria-label="رجوع إلى الفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></button><h2 class="game-header">اللاعبون</h2><div id="players" class="player-roster"></div><div class="player-controls"><button id="addPlayer" type="button" aria-label="إضافة لاعب">+</button><button class="primary" id="start">ابدأ اللعب</button></div></section>
 <section id="turn" class="card hidden">
 <div class="turn-head"><span class="pill" id="turnCounter">الدور 1</span><span class="pill" id="categoryLabel">الفئة</span></div>
 <div class="progress"><span id="bar"></span></div>
@@ -96,9 +90,9 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
 <div id="scoreList" style="margin-top:15px"></div>
 <div class="actions"><button class="primary" id="again">جولة جديدة</button><a class="link secondary" href="./party-games.html">العودة إلى قائمة الألعاب</a></div>
 </section>
-<a class="back" href="./party-games.html">العودة إلى ألعاب لَمّة</a>
+
 <button class="score-fab hidden" id="scoreOpen" type="button">النقاط</button><div class="score-panel" id="scorePanel"><div class="score-box"><h2>النقاط</h2><div id="scoreRows"></div><button id="scoreClose" type="button">إغلاق</button></div></div>
-</main>
+<div id="addPlayerModal" class="player-modal hidden" role="dialog" aria-modal="true" aria-labelledby="addPlayerTitle"><div class="player-modal-box"><button type="button" id="closeAddPlayer" class="player-modal-close" aria-label="إغلاق">×</button><h2 id="addPlayerTitle">إضافة لاعب</h2><input id="newPlayerName" type="text" maxlength="22" autocomplete="off" placeholder="اكتب اسم اللاعب"><button type="button" id="confirmAddPlayer" class="player-modal-add">إضافة</button></div></div></main>
 <script>
 const data={
 animals:["أسد","فيل","دلفين","بطريق","زرافة","نمر","أرنب","صقر","سلحفاة","حصان","قرد","ذئب"],
@@ -120,7 +114,7 @@ known:["الذكاء الاصطناعي","الواقع الافتراضي","ال
 const labels={all:"كل الفئات",animals:"الحيوانات",food:"الأكلات",cars:"السيارات",football:"كرة القدم",movies:"الأفلام والمسلسلات",objects:"الأشياء",countries:"الدول والمدن",games:"الألعاب الإلكترونية",cartoons:"الشخصيات الكرتونية",jobs:"المهن",home:"الأدوات المنزلية",celebrities:"المشاهير",places:"الأماكن",sweets:"الحلويات والمشروبات",known:"مصطلحات وعناوين"};
 const $=id=>document.getElementById(id);let roster=[],order=[],turn=0,deck=[],activePool=[],scores={};
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let playerCount=5,currentCategory="all";
+let playerNames=[],currentCategory="all";
 const categoryOptions=[["all","كل الفئات — عشوائي"],["animals","الحيوانات"],["food","الأكلات"],["cars","السيارات"],["football","لاعبو كرة القدم"],["movies","الأفلام والمسلسلات"],["objects","الأشياء والجمادات"],["countries","الدول والمدن"],["games","الألعاب الإلكترونية"],["cartoons","الشخصيات الكرتونية"],["jobs","المهن والوظائف"],["home","الأدوات المنزلية"],["celebrities","المشاهير"],["places","الأماكن"],["sweets","الحلويات والمشروبات"],["known","مصطلحات وعناوين معروفة"]];
 const categoryIcons={
 all:'<svg class="cat-icon" viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg>',
@@ -141,14 +135,15 @@ sweets:'<svg class="cat-icon" viewBox="0 0 24 24"><path d="M5 10h14l-1 10H6zM4 1
 known:'<svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.2 1.1-2 1.5-2 3.2M12 17h.01"/></svg>'
 };
 function drawCategories(){const root=$("categoryGrid");root.innerHTML="";categoryOptions.forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.className="category-choice"+(currentCategory===key?" active":"");const icon=categoryIcons[key]||categoryIcons.known;const title=document.createElement("span");title.textContent=label;b.innerHTML=icon;b.append(title);b.onclick=()=>{currentCategory=key;drawCategories()};root.append(b)})}
-function drawPlayers(){const old=[...$("players").querySelectorAll("input")].map(x=>x.value);const root=$("players");root.innerHTML="";for(let i=0;i<playerCount;i++){const wrap=document.createElement("div");wrap.className="player-input";const num=document.createElement("i");num.textContent=String(i+1).padStart(2,"0");const input=document.createElement("input");input.type="text";input.maxLength=22;input.autocomplete="off";input.placeholder="اسم اللاعب "+(i+1);input.value=old[i]||"";input.dataset.playerIndex=String(i);input.setAttribute("aria-label","اسم اللاعب "+(i+1));wrap.append(num,input);root.append(wrap)}$("countValue").textContent=String(playerCount)}
-$("chooseCategory").onclick=()=>{drawPlayers();show("playerSetup")};
+function drawPlayers(){const root=$("players");root.innerHTML="";playerNames.forEach((name,i)=>{const row=document.createElement("div");row.className="player-roster-item";const label=document.createElement("span");label.textContent=(i+1)+". "+name;const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","حذف "+name);remove.onclick=()=>{playerNames.splice(i,1);drawPlayers()};row.append(label,remove);root.append(row)})}
+function openAddPlayer(){const input=$("newPlayerName");input.value="";$("addPlayerModal").classList.remove("hidden");setTimeout(()=>input.focus(),60)}
+function closeAddPlayer(){$("addPlayerModal").classList.add("hidden")}
+function addPlayer(){const input=$("newPlayerName"),name=input.value.trim();if(!name){alert("اكتب اسم اللاعب أولاً");input.focus();return}if(playerNames.includes(name)){alert("هذا الاسم موجود بالفعل");return}if(playerNames.length>=20){alert("الحد الأقصى 20 لاعباً");return}playerNames.push(name);drawPlayers();closeAddPlayer()}
+$("addPlayer").onclick=openAddPlayer;$("closeAddPlayer").onclick=closeAddPlayer;$("confirmAddPlayer").onclick=addPlayer;$("newPlayerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});$("addPlayerModal").addEventListener("click",e=>{if(e.target===$("addPlayerModal"))closeAddPlayer()});
 $("backCategory").onclick=()=>show("setup");
-$("minusPlayers").onclick=()=>{if(playerCount>2){playerCount--;drawPlayers()}};
-$("plusPlayers").onclick=()=>{if(playerCount<20){playerCount++;drawPlayers()}};
-drawCategories();
+drawCategories();$("categoryGrid").addEventListener("click",()=>{drawPlayers();show("playerSetup")});
 function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup")}
-function start(){roster=Array.from({length:playerCount},(_,i)=>{const field=$("players").querySelector('input[data-player-index="'+i+'"]');return {id:i,name:(field?.value||"").trim()||"اللاعب "+(i+1)}});order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
+function start(){if(playerNames.length<2){alert("أضف لاعبين على الأقل");return}roster=playerNames.map((name,id)=>({id,name}));order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
 function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name;$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
 $("start").onclick=start;
@@ -158,5 +153,5 @@ function finish(){show("results");$("bar").style.width="100%";const sorted=[...r
 
 function renderScorePanel(){const root=$("scoreRows");root.innerHTML="";roster.forEach(p=>{const row=document.createElement("div");row.className="score-row-ui";const name=document.createElement("b");name.textContent=p.name;const actions=document.createElement("div");actions.className="score-actions";const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.onclick=()=>{scores[p.id]=Math.max(0,(scores[p.id]||0)-1);renderScorePanel()};const value=document.createElement("span");value.className="score-value";value.textContent=scores[p.id]||0;const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.onclick=()=>{scores[p.id]=(scores[p.id]||0)+1;renderScorePanel()};actions.append(minus,value,plus);row.append(name,actions);root.append(row)})}
 $("scoreOpen").onclick=()=>{$("scorePanel").classList.add("open");renderScorePanel()};$("scoreClose").onclick=()=>$("scorePanel").classList.remove("open");
-$("again").onclick=()=>{drawPlayers();show("setup")};
+$("again").onclick=()=>{show("setup")};
 </script></body></html>
