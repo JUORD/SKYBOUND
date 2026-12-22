@@ -255,3 +255,7 @@ footer{color:#806b50!important;text-align:center;font-size:11px}
 .home-header{border:0!important;margin:0 0 8px!important;padding:28px 0 0!important}
 .home-header h1{font-size:34px!important;text-shadow:none!important}
 @media(max-width:380px){.player-roster{gap:8px}.player-controls #addPlayer{width:54px!important;min-width:54px!important}}
+
+/* Player setup positioning */
+#playerSetup{position:relative!important;padding-top:62px!important}
+#playerSetup .game-header{text-align:center!important;margin:0 0 12px!important}
