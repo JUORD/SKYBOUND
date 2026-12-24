@@ -70,10 +70,10 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
 .game{min-height:205px!important}
 </style>  <link rel="stylesheet" href="./lamma-theme.css?v=4">
 </head>
-<body><main class="app">
+<body class="game-page"><main class="app">
 <a class="screen-back" href="./party-games.html" aria-label="خروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><header class="game-header"><h1>التمثيل الصامت</h1></header>
 <section id="setup" class="card">
-<div class="eyebrow">اختر الفئة</div>
+<div class="eyebrow">اختر الفئة. سيحصل كل لاعب على عبارة سرية في دوره ويمثلها دون كلام.</div>
 <div class="field"><div id="categoryGrid" class="category-grid"></div></div>
 
 </section>
@@ -142,12 +142,12 @@ function addPlayer(){const input=$("newPlayerName"),name=input.value.trim();if(!
 $("addPlayer").onclick=openAddPlayer;$("closeAddPlayer").onclick=closeAddPlayer;$("confirmAddPlayer").onclick=addPlayer;$("newPlayerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});$("addPlayerModal").addEventListener("click",e=>{if(e.target===$("addPlayerModal"))closeAddPlayer()});
 $("backCategory").onclick=()=>show("setup");
 drawCategories();$("categoryGrid").addEventListener("click",()=>{drawPlayers();show("playerSetup")});
-function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup")}
+function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup");document.querySelector(".game-header").classList.toggle("is-hidden",id==="setup"||id==="playerSetup")}
 function start(){if(playerNames.length<2){alert("أضف لاعبين على الأقل");return}roster=playerNames.map((name,id)=>({id,name}));order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
-function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name;$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
+function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name+". لا تجعلوا أي شخص غيره يرى الهاتف؛ يضغط «اكشف العبارة» عندما يصبح وحده.";$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
 $("start").onclick=start;
-$("reveal").onclick=()=>{if(!deck.length)deck=shuffle(activePool);const phrase=deck.pop();$("prompt").innerHTML="<div><strong>"+phrase+"</strong><div class='hint'>مثّلها دون كلام. لا تنطق الاسم ولا تكتبه.</div></div>";$("reveal").classList.add("hidden");$("guessed").classList.remove("hidden");$("skip").classList.remove("hidden")};
+$("reveal").onclick=()=>{if(!deck.length)deck=shuffle(activePool);const phrase=deck.pop();$("prompt").innerHTML="<div><strong>"+phrase+"</strong><div class='hint'>مهمتك: مثّل العبارة بالحركات فقط، دون كلام أو كتابة أو الإشارة إلى حروفها. لا تجعل الآخرين يرون الشاشة.</div></div>";$("reveal").classList.add("hidden");$("guessed").classList.remove("hidden");$("skip").classList.remove("hidden")};
 $("guessed").onclick=()=>{scores[order[turn].id]++;next()};$("skip").onclick=next;
 function finish(){show("results");$("bar").style.width="100%";const sorted=[...roster].sort((a,b)=>scores[b.id]-scores[a.id]);$("scoreList").innerHTML="";sorted.forEach((p,i)=>{const row=document.createElement("div");row.className="score-row";const name=document.createElement("span");name.textContent=(i+1)+". "+p.name;const pts=document.createElement("b");pts.textContent=scores[p.id]+" نقطة";row.append(name,pts);$("scoreList").append(row)})}
 
