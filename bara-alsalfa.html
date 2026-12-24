@@ -41,6 +41,65 @@ header small,.number,.pill,.eyebrow{color:#8B3A54!important}
 input,select,textarea{background:#fff0d2!important;color:#63364a!important;border:2px solid #c49a61!important;border-radius:15px!important}
 .game{min-height:205px!important}
 </style>  <link rel="stylesheet" href="./lamma-theme.css?v=6">
+  <style id="bara-color-polish">
+    /* برا السالفة فقط: عنابي للأفعال الأساسية، وبيج غامق للعناصر الثانوية */
+    body.game-page button:not(.secondary):not(.ghost),
+    body.game-page .link:not(.secondary) {
+      color:#fff8ee!important;
+      background:linear-gradient(180deg,#9C435F 0%,#8B3A54 100%)!important;
+      border:1px solid rgba(255,255,255,.24)!important;
+      box-shadow:0 6px 0 #5C2134,0 10px 18px rgba(92,33,52,.24)!important;
+    }
+    body.game-page button.secondary,
+    body.game-page button.ghost,
+    body.game-page .link.secondary {
+      color:#fff8ee!important;
+      background:linear-gradient(180deg,#866C41 0%,#725B34 100%)!important;
+      border:1px solid rgba(255,255,255,.22)!important;
+      box-shadow:0 5px 0 #514027,0 8px 14px rgba(81,64,39,.20)!important;
+    }
+    body.game-page button:not(:disabled):active,
+    body.game-page .link:active {
+      transform:translateY(5px)!important;
+      box-shadow:0 1px 0 #5C2134,0 3px 6px rgba(92,33,52,.18)!important;
+    }
+    body.game-page button.secondary:active,
+    body.game-page button.ghost:active,
+    body.game-page .link.secondary:active {
+      box-shadow:0 1px 0 #514027,0 3px 6px rgba(81,64,39,.16)!important;
+    }
+    body.game-page .category-choice {
+      color:#fff8ee!important;
+      background:linear-gradient(180deg,#866C41 0%,#725B34 100%)!important;
+      border:1px solid rgba(255,255,255,.24)!important;
+      box-shadow:0 5px 0 #514027,0 9px 15px rgba(81,64,39,.20)!important;
+    }
+    body.game-page .category-choice.active {
+      color:#fff8ee!important;
+      background:linear-gradient(180deg,#9C435F 0%,#8B3A54 100%)!important;
+      border-color:rgba(255,255,255,.4)!important;
+      box-shadow:0 5px 0 #5C2134,0 9px 15px rgba(92,33,52,.22)!important;
+    }
+    body.game-page .category-choice:active {
+      transform:translateY(4px)!important;
+      box-shadow:0 1px 0 #514027!important;
+    }
+    body.game-page main.app>header.game-header .screen-back,
+    body.game-page main.app>header.game-header .back-category {
+      color:#fff8ee!important;
+      background:linear-gradient(180deg,#9C435F 0%,#8B3A54 100%)!important;
+      border:1px solid rgba(255,255,255,.25)!important;
+      box-shadow:0 5px 0 #5C2134,0 8px 14px rgba(92,33,52,.20)!important;
+    }
+    body.game-page .player-roster-item span,
+    body.game-page #turnTitle,
+    body.game-page #cluePlayer,
+    body.game-page #asker,
+    body.game-page #asked {
+      color:#8B3A54!important;
+      font-weight:950!important;
+    }
+  </style>
 </head>
 <body class="game-page"><main class="app"><header class="game-header is-hidden"><a class="screen-back" href="./party-games.html" aria-label="العودة إلى الألعاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><button id="backCategory" type="button" class="back-category hidden" aria-label="رجوع إلى الفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></button><h1>برا السالفة</h1></header>
 <section id="setup" class="card">
