@@ -68,16 +68,16 @@ header p,.muted,.hint{color:#765f40!important}
 header small,.number,.pill,.eyebrow{color:#8B3A54!important}
 input,select,textarea{background:#fff0d2!important;color:#63364a!important;border:2px solid #c49a61!important;border-radius:15px!important}
 .game{min-height:205px!important}
-</style>  <link rel="stylesheet" href="./lamma-theme.css?v=5">
+</style>  <link rel="stylesheet" href="./lamma-theme.css?v=6">
 </head>
 <body class="game-page"><main class="app">
-<a class="screen-back" href="./party-games.html" aria-label="خروج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><header class="game-header is-hidden"><h1>التمثيل الصامت</h1></header>
+<header class="game-header is-hidden"><a class="screen-back" href="./party-games.html" aria-label="العودة إلى الألعاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><button id="backCategory" type="button" class="back-category hidden" aria-label="رجوع إلى الفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></button><h1>التمثيل الصامت</h1></header>
 <section id="setup" class="card">
 <div class="eyebrow">اختر الفئة. سيحصل كل لاعب على عبارة سرية في دوره ويمثلها دون كلام.</div>
 <div class="field"><div id="categoryGrid" class="category-grid"></div></div>
 
 </section>
-<section id="playerSetup" class="hidden"><button id="backCategory" type="button" class="back-category" aria-label="رجوع إلى الفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></button><h2 class="game-header">اللاعبون</h2><div id="players" class="player-roster"></div><div class="player-controls"><button id="addPlayer" type="button" aria-label="إضافة لاعب">+</button><button class="primary" id="start">ابدأ اللعب</button></div></section>
+<section id="playerSetup" class="hidden"><h2 class="game-header">اللاعبون</h2><div id="players" class="player-roster"></div><div class="player-controls"><button id="addPlayer" type="button" aria-label="إضافة لاعب">+</button><button class="primary" id="start">ابدأ اللعب</button></div></section>
 <section id="turn" class="card hidden">
 <div class="turn-head"><span class="pill" id="turnCounter">الدور 1</span><span class="pill" id="categoryLabel">الفئة</span></div>
 <div class="progress"><span id="bar"></span></div>
@@ -142,7 +142,7 @@ function addPlayer(){const input=$("newPlayerName"),name=input.value.trim();if(!
 $("addPlayer").onclick=openAddPlayer;$("closeAddPlayer").onclick=closeAddPlayer;$("confirmAddPlayer").onclick=addPlayer;$("newPlayerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});$("addPlayerModal").addEventListener("click",e=>{if(e.target===$("addPlayerModal"))closeAddPlayer()});
 $("backCategory").onclick=()=>show("setup");
 drawCategories();$("categoryGrid").addEventListener("click",()=>{drawPlayers();show("playerSetup")});
-function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup");document.querySelector(".game-header").classList.toggle("is-hidden",id==="setup"||id==="playerSetup")}
+function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup");const h=document.querySelector(".game-header");h.classList.toggle("is-hidden",id==="setup");h.querySelector("h1").textContent=id==="playerSetup"?"اللاعبون":"التمثيل الصامت";h.querySelector(".screen-back").classList.toggle("hidden",id==="playerSetup");h.querySelector(".back-category").classList.toggle("hidden",id!=="playerSetup")}
 function start(){if(playerNames.length<2){alert("أضف لاعبين على الأقل");return}roster=playerNames.map((name,id)=>({id,name}));order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
 function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name+". لا تجعلوا أي شخص غيره يرى الهاتف؛ يضغط «اكشف العبارة» عندما يصبح وحده.";$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
