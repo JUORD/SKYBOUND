@@ -281,3 +281,35 @@ body.game-page{display:block!important;min-height:100vh!important;padding:0!impo
 .game-page .player-modal-box{width:min(360px,100%)!important}
 .game-page header.game-header.is-hidden{display:none!important}
 @media(max-width:380px){.game-page main.app{padding:72px 14px 24px!important}.game-page .category-grid{gap:12px!important}.game-page .category-choice{min-height:98px!important}.game-page .player-roster{gap:10px!important}}
+
+
+/* Lamma game screens: full viewport, shared top bar and unified category buttons */
+body.game-page{display:block!important;min-height:100vh!important;width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+.game-page main.app{display:block!important;position:relative!important;width:100%!important;max-width:680px!important;min-height:100vh!important;max-height:none!important;margin:0 auto!important;padding:94px 18px 34px!important;overflow:visible!important;background:transparent!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.game-page main.app>header.game-header{position:fixed!important;inset:0 0 auto 0!important;z-index:1000!important;width:100%!important;height:76px!important;min-height:76px!important;margin:0!important;padding:8px 70px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;background:linear-gradient(180deg,#FDE7B6 0%,#FAD990 100%)!important;border:0!important;border-bottom:3px solid #CFA865!important;border-radius:0!important;box-shadow:0 5px 0 rgba(160,124,63,.25),0 8px 18px rgba(92,33,52,.10)!important}
+.game-page main.app>header.game-header h1{margin:0!important;padding:0!important;color:#8B3A54!important;font-size:clamp(21px,6vw,29px)!important;line-height:1.25!important;font-weight:950!important;text-align:center!important;text-shadow:none!important}
+.game-page main.app>header.game-header .screen-back,.game-page main.app>header.game-header .back-category{position:absolute!important;top:50%!important;left:14px!important;right:auto!important;transform:translateY(-50%)!important;z-index:2!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;margin:0!important;padding:8px!important;display:grid!important;place-items:center!important;background:transparent!important;color:#8B3A54!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.game-page main.app>header.game-header .screen-back:active,.game-page main.app>header.game-header .back-category:active{transform:translateY(-50%)!important;box-shadow:none!important;opacity:.7}
+.game-page main.app>header.game-header .screen-back svg,.game-page main.app>header.game-header .back-category svg{width:25px!important;height:25px!important;stroke:currentColor!important;fill:none!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.game-page main.app>header.game-header.is-hidden{display:none!important}
+.game-page main.app>section{width:100%!important;max-width:560px!important;margin:8px auto 26px!important;padding:10px 0 24px!important}
+.game-page main.app>section.card{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#5D4622!important}
+.game-page #setup .field{margin:0!important}
+.game-page .category-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:14px 0 24px!important}
+.game-page .category-choice{width:100%!important;min-width:0!important;min-height:108px!important;margin:0!important;padding:14px 10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:linear-gradient(180deg,#D9B472 0%,#CFA865 100%)!important;color:#5D4622!important;border:2px solid rgba(255,255,255,.55)!important;border-radius:21px!important;box-shadow:0 5px 0 #A07C3F,0 9px 15px rgba(123,99,59,.16)!important;font-size:13px!important;line-height:1.45!important}
+.game-page .category-choice .cat-icon{width:34px!important;height:34px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.game-page .category-choice.active{background:linear-gradient(180deg,#9C435F 0%,#8B3A54 100%)!important;color:#fff8ee!important;border-color:rgba(255,255,255,.55)!important;box-shadow:0 5px 0 #5C2134,0 9px 15px rgba(92,33,52,.20)!important}
+.game-page .category-choice:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #A07C3F!important}
+.game-page #playerSetup{position:relative!important;padding-top:8px!important}
+.game-page #playerSetup>.game-header{position:static!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;margin:0 0 18px!important;background:none!important;border:0!important;box-shadow:none!important}
+.game-page .player-roster{display:grid!important;gap:14px!important;margin:20px 0!important}
+.game-page .player-roster-item{min-height:64px!important;padding:12px 14px!important;gap:12px!important}
+.game-page .player-controls{gap:16px!important;margin:26px 0 12px!important}
+.game-page .player-controls #addPlayer{width:62px!important;min-width:62px!important;height:62px!important;min-height:62px!important}
+.game-page .player-controls #start{min-height:62px!important}
+.game-page .secret,.game-page .prompt,.game-page .photo{margin:22px 0!important}
+.game-page section>button,.game-page .actions>*{margin-top:14px!important}
+.game-page .player-modal{position:fixed!important;inset:0!important;z-index:2000!important}
+.game-page .player-modal-box{width:min(360px,100%)!important}
+.game-page .score-fab{top:84px!important}
+@media(max-width:380px){.game-page main.app{padding:88px 14px 28px!important}.game-page main.app>header.game-header{height:70px!important;min-height:70px!important;padding:8px 62px!important}.game-page .category-grid{gap:11px!important}.game-page .category-choice{min-height:98px!important;font-size:12px!important}.game-page .player-roster{gap:10px!important}}
