@@ -99,6 +99,9 @@ input,select,textarea{background:#fff0d2!important;color:#63364a!important;borde
       color:#8B3A54!important;
       font-weight:950!important;
     }
+    /* Game title sits beside the back control on every game screen */
+    body.game-page main.app>header.game-header{justify-content:flex-start!important;padding:8px 14px 8px 72px!important}
+    body.game-page main.app>header.game-header h1{width:auto!important;margin:0!important;text-align:left!important;font-size:clamp(20px,5.5vw,27px)!important}
   </style>
 </head>
 <body class="game-page"><main class="app"><header class="game-header is-hidden"><a class="screen-back" href="./party-games.html" aria-label="العودة إلى الألعاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></a><button id="backCategory" type="button" class="back-category hidden" aria-label="رجوع إلى الفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg></button><h1>برا السالفة</h1></header>
@@ -138,7 +141,7 @@ const sections=["setup","playerSetup","reveal","clues","pairs","vote","guess","r
 let players=[],playerNames=[],outsiders=[],word="",category="",turn=0,round=0,pairs=[],pairIndex=0,voter=0,votes=[],voteCount=1,guessers=[],guessIndex=0,guesses=[];
 const names=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون"];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));const h=document.querySelector(".game-header");h.classList.toggle("is-hidden",id==="setup");h.querySelector("h1").textContent=id==="playerSetup"?"اللاعبون":"برا السالفة";h.querySelector(".screen-back").classList.toggle("hidden",id==="playerSetup");h.querySelector(".back-category").classList.toggle("hidden",id!=="playerSetup");}
+function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));const h=document.querySelector(".game-header");h.classList.remove("is-hidden");h.querySelector("h1").textContent="برا السالفة";h.querySelector(".screen-back").classList.toggle("hidden",id==="playerSetup");h.querySelector(".back-category").classList.toggle("hidden",id!=="playerSetup");}
 $("backCategory").onclick=()=>show("setup");
 function renderPlayerList(){const root=$("playerList");root.innerHTML="";playerNames.forEach((name,i)=>{const row=document.createElement("div");row.className="player-roster-item";const label=document.createElement("span");label.textContent=(i+1)+". "+name;const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","حذف "+name);remove.onclick=()=>{playerNames.splice(i,1);renderPlayerList()};row.append(label,remove);root.append(row)})}
 function openAddPlayer(){const modal=$("addPlayerModal"),input=$("newPlayerName");input.value="";modal.classList.remove("hidden");setTimeout(()=>input.focus(),60)}
