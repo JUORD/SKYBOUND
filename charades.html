@@ -68,6 +68,9 @@ header p,.muted,.hint{color:#765f40!important}
 header small,.number,.pill,.eyebrow{color:#8B3A54!important}
 input,select,textarea{background:#fff0d2!important;color:#63364a!important;border:2px solid #c49a61!important;border-radius:15px!important}
 .game{min-height:205px!important}
+    /* Keep the game title beside the back control on every screen */
+    body.game-page main.app>header.game-header{justify-content:flex-start!important;padding:8px 14px 8px 72px!important}
+    body.game-page main.app>header.game-header h1{width:auto!important;margin:0!important;text-align:left!important;font-size:clamp(20px,5.5vw,27px)!important}
 </style>  <link rel="stylesheet" href="./lamma-theme.css?v=6">
 </head>
 <body class="game-page"><main class="app">
@@ -142,7 +145,7 @@ function addPlayer(){const input=$("newPlayerName"),name=input.value.trim();if(!
 $("addPlayer").onclick=openAddPlayer;$("closeAddPlayer").onclick=closeAddPlayer;$("confirmAddPlayer").onclick=addPlayer;$("newPlayerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});$("addPlayerModal").addEventListener("click",e=>{if(e.target===$("addPlayerModal"))closeAddPlayer()});
 $("backCategory").onclick=()=>show("setup");
 drawCategories();$("categoryGrid").addEventListener("click",()=>{drawPlayers();show("playerSetup")});
-function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup");const h=document.querySelector(".game-header");h.classList.toggle("is-hidden",id==="setup");h.querySelector("h1").textContent=id==="playerSetup"?"اللاعبون":"التمثيل الصامت";h.querySelector(".screen-back").classList.toggle("hidden",id==="playerSetup");h.querySelector(".back-category").classList.toggle("hidden",id!=="playerSetup")}
+function show(id){["setup","playerSetup","turn","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("scoreOpen").classList.toggle("hidden",id==="setup"||id==="playerSetup");const h=document.querySelector(".game-header");h.classList.remove("is-hidden");h.querySelector("h1").textContent="التمثيل الصامت";h.querySelector(".screen-back").classList.toggle("hidden",id==="playerSetup");h.querySelector(".back-category").classList.toggle("hidden",id!=="playerSetup")}
 function start(){if(playerNames.length<2){alert("أضف لاعبين على الأقل");return}roster=playerNames.map((name,id)=>({id,name}));order=shuffle(roster);turn=0;scores={};roster.forEach(p=>scores[p.id]=0);const chosen=currentCategory;activePool=chosen==="all"?Object.values(data).flat():data[chosen];deck=shuffle(activePool);$("categoryLabel").textContent=labels[chosen];show("turn");renderTurn()}
 function renderTurn(){const p=order[turn];$("turnCounter").textContent="الدور "+(turn+1)+" من "+order.length;$("bar").style.width=(turn/order.length*100)+"%";$("turnName").textContent=p.name;$("passHint").textContent="أعطوا الجوال لـ "+p.name+". لا تجعلوا أي شخص غيره يرى الهاتف؛ يضغط «اكشف العبارة» عندما يصبح وحده.";$("prompt").innerHTML="<div><strong>جاهز؟</strong><div class='hint'>لا تكشف العبارة إلا لصاحب الدور</div></div>";$("reveal").classList.remove("hidden");$("guessed").classList.add("hidden");$("skip").classList.add("hidden")}
 function next(){turn++;if(turn>=order.length){finish();return}renderTurn()}
